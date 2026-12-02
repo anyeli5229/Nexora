@@ -14,5 +14,6 @@ export async function registerAction(input: RegisterInput) {
         }
     }
 
-    await authService.register(data.data)
+    const response = await authService.register(data.data)
+    return response
 }

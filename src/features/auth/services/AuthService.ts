@@ -1,5 +1,6 @@
 import { auth } from "@/src/lib/auth"
 import { RegisterInput } from "../schemas/authSchema"
+import { success } from "zod"
 
 class AuthService {
 
@@ -14,6 +15,11 @@ class AuthService {
                 password
             }
         })
+
+        return {
+            error: "",
+            success: "Cuenta creada correctamente!"
+        }
     }
 }
 

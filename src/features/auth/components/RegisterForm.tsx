@@ -5,16 +5,22 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { RegisterInput, registerSchema } from "../schemas/authSchema"
 import { registerAction } from "../actions/auth-actions"
+import toast from "react-hot-toast"
 
 export default function RegisterForm() {
 
-    const {register, handleSubmit, formState: {errors}} = useForm({
+    const { register, handleSubmit, formState: { errors }, reset } = useForm({
         resolver: zodResolver(registerSchema),
         mode: "all"
     })
 
-    const onSubmit = async(data: RegisterInput) => {
-        await registerAction(data)
+    const onSubmit = async (data: RegisterInput) => {
+        const { error, success } = await registerAction(data)
+        if (error) toast.error(error)
+        if (success) {
+            toast.success(success)
+            reset()
+        }
     }
 
     return (
@@ -65,7 +71,7 @@ export default function RegisterForm() {
 
             {errors.passwordConfirmation && <FormError>{errors.passwordConfirmation.message}</FormError>}
 
-            <FormSubmit color="rosa" value={"Registrarme"}/>
+            <FormSubmit color="rosa" value={"Registrarme"} />
         </Form>
     )
 }
