@@ -17,4 +17,11 @@ export const registerSchema = BaseAuthSchema.pick({
     path: ["passwordConfirmation"]
 })
 
+export const loginSchema = BaseAuthSchema.pick({
+    email: true
+}).extend({
+    password: z.string().trim().min(1, "La contraseña no puede ir vacía")
+})
+
 export type RegisterInput = z.infer<typeof registerSchema>
+export type LoginInput = z.infer<typeof loginSchema>
