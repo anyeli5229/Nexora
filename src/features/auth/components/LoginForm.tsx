@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form"
 import { LoginInput, loginSchema } from "../schemas/authSchema"
 import { loginAction } from "../actions/auth-actions"
 import toast from "react-hot-toast"
+import { redirect } from "next/navigation"
 
 export default function LoginForm() {
 
@@ -20,6 +21,7 @@ export default function LoginForm() {
     if(success) {
       toast.success(success)
       reset()
+      redirect("/dashboard")
     }
   }
 

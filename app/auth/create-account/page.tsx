@@ -1,6 +1,6 @@
 import RegisterForm from "@/src/features/auth/components/RegisterForm";
 import Heading from "@/src/shared/components/typography/Heading";
-import { generatePageTitle } from "@/src/shared/utilities/metadata";
+import { generatePageTitle } from "@/src/shared/utils/metadata";
 import { Metadata } from "next";
 import Link from "next/link";
 

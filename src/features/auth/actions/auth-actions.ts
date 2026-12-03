@@ -1,6 +1,6 @@
 "use server"
 
-import { LoginInput, loginSchema, RegisterInput, registerSchema } from "../schemas/authSchema"
+import { ForgotPasswordInput, forgotPasswordSchema, LoginInput, loginSchema, RegisterInput, registerSchema, SetPasswordInput, setPasswordSchema } from "../schemas/authSchema"
 import { authService } from "../services/AuthService"
 
 export async function registerAction(input: RegisterInput) {
@@ -28,4 +28,28 @@ export async function loginAction(input: LoginInput) {
     }
 
     return await authService.login(data.data)
+}
+
+export async function forgotPasswordAction(input: ForgotPasswordInput) {
+    const data = forgotPasswordSchema.safeParse(input) 
+    if(!data.success) {
+        return {
+            error: "Hubo un error",
+            success: ""
+        }
+    }
+
+    return await authService.requestPasswordReset(data.data)
+}
+
+export async function setPasswordAction(input: SetPasswordInput, token: string) {
+    const data = setPasswordSchema.safeParse(input)
+    if(!data.success) {
+        return {
+            error: "Hubo un error",
+            success: ""
+        }
+    }
+
+    return await authService.confirmPasswordReset(data.data, token)
 }

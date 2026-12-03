@@ -1,7 +1,7 @@
 
 import LoginForm from "@/src/features/auth/components/LoginForm";
 import Heading from "@/src/shared/components/typography/Heading";
-import { generatePageTitle } from "@/src/shared/utilities/metadata";
+import { generatePageTitle } from "@/src/shared/utils/metadata";
 import { Metadata } from "next";
 import Link from "next/link";
 

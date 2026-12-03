@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import Heading from "@/src/shared/components/typography/Heading";
-import { generatePageTitle } from "@/src/shared/utilities/metadata";
+import { generatePageTitle } from "@/src/shared/utils/metadata";
 import ForgotPasswordForm from "@/src/features/auth/components/ForgotPasswordForm";
 import Link from "next/link";
 
