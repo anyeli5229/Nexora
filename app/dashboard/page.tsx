@@ -2,6 +2,14 @@ import { Suspense } from "react";
 import { requireAuth } from "@/src/lib/auth-server";
 import { redirect } from "next/navigation";
 import Heading from "@/src/shared/components/typography/Heading";
+import { Metadata } from "next";
+import { generatePageTitle } from "@/src/shared/utils/metadata";
+
+const title = "Panel de administración"
+
+export const metadata: Metadata = {
+    title: generatePageTitle(title)
+}
 
 async function DashboardContent() {
     const { isAuth } = await requireAuth();
@@ -11,7 +19,7 @@ async function DashboardContent() {
     }
 
     return (
-        <Heading color="violeta" className="text-center">Panel de administración</Heading>
+        <Heading color="violeta" className="text-center">{title}</Heading>
     )
 }
 

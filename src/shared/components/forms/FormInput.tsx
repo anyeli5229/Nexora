@@ -2,7 +2,7 @@ import clsx from "clsx";
 import { InputHTMLAttributes } from "react";
 
 type FormInputProps = InputHTMLAttributes<HTMLInputElement> & {
-  color?: "azul" | "rosa" | "verde" | "violeta";
+  color?: "azul" | "rosa" | "verde" | "violeta"
 }
 
 export default function FormInput({ className, color = "azul", ...props} : FormInputProps) {

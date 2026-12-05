@@ -18,7 +18,7 @@ export default function DashboardPanel({ children }: DashboardPanelProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-[#09090F] text-[#F4F4F8]">
+    <div className="min-h-screen w-6xl mx-auto bg-[#09090F] text-[#F4F4F8]">
 
       {/* Mobile sidebar */}
       <Dialog

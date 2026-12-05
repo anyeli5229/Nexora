@@ -1,0 +1,30 @@
+import CreateCommunity from "@/src/features/communities/components/CreateCommunity"
+import Heading from "@/src/shared/components/typography/Heading"
+import { generatePageTitle } from "@/src/shared/utils/metadata"
+import { Metadata } from "next"
+import Link from "next/link"
+
+const title = "Crear comunidad"
+
+export const metadata: Metadata = {
+    title: generatePageTitle(title)
+}
+
+export default function CreateCommunityPage() {
+    return (
+
+        <>
+            <Heading className="text-center">{title}</Heading>
+
+            <Link
+                href="/dashboard/communities"
+                className="inline-flex items-center gap-2 mt-6 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-violet-400/40 text-gray-300 hover:text-white text-sm font-medium py-3 px-5 transition-all duration-300"
+            >
+                Volver a mis comunidades
+            </Link>
+
+            <CreateCommunity/>
+
+        </>
+    )
+}
