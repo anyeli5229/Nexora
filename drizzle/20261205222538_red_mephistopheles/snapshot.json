@@ -1,0 +1,115 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "dd815041-19bf-45c9-993c-7556562fc729",
+  "prevIds": [
+    "24417bc6-4026-4b9a-a5f0-12bb54a484ed"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "communities",
+        "description"
+      ],
+      "writes": [
+        "s|col|public.communities.description",
+        "n|col|public.communities.description",
+        "e|col|public.communities.description"
+      ],
+      "reads": [
+        "n|tbl|public.communities",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "communities",
+        "created_at"
+      ],
+      "writes": [
+        "s|col|public.communities.created_at",
+        "n|col|public.communities.created_at",
+        "e|col|public.communities.created_at"
+      ],
+      "reads": [
+        "n|tbl|public.communities",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "communities",
+        "created_by"
+      ],
+      "writes": [
+        "s|col|public.communities.created_by",
+        "n|col|public.communities.created_by",
+        "e|col|public.communities.created_by"
+      ],
+      "reads": [
+        "n|tbl|public.communities",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "communities",
+        "name": "description",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "communities",
+        "name": "created_at",
+        "type": "timestamp",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "communities",
+        "name": "created_by",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

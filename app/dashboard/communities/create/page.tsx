@@ -18,7 +18,7 @@ export default function CreateCommunityPage() {
 
             <Link
                 href="/dashboard/communities"
-                className="inline-flex items-center gap-2 mt-6 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-violet-400/40 text-gray-300 hover:text-white text-sm font-medium py-3 px-5 transition-all duration-300"
+                className="inline-flex items-center gap-2 mt-3 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-violet-400/40 text-gray-300 hover:text-white text-sm font-medium sm:py-3 px-5 py-2 transition-all duration-300"
             >
                 Volver a mis comunidades
             </Link>

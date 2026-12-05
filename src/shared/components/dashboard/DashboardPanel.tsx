@@ -11,14 +11,14 @@ import DashboardNavigation from './DashboardNavigation'
 import type { ReactNode } from "react";
 
 type DashboardPanelProps = {
-    children: ReactNode;
+  children: ReactNode;
 }
 
 export default function DashboardPanel({ children }: DashboardPanelProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
-    <div className="min-h-screen w-6xl mx-auto bg-[#09090F] text-[#F4F4F8]">
+    <div className="min-h-screen w-full mx-auto bg-[#09090F] text-[#F4F4F8]">
 
       {/* Mobile sidebar */}
       <Dialog
@@ -78,28 +78,26 @@ export default function DashboardPanel({ children }: DashboardPanelProps) {
       <div className="lg:pl-72">
 
         {/* Topbar */}
-        <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-white/10 bg-[#09090F]/85 px-5 backdrop-blur-xl sm:px-8">
+        <header className="sticky top-0 z-30 flex h-20 items-center justify-between gap-3 border-b border-white/10 bg-[#09090F]/85 px-3 backdrop-blur-xl sm:px-6 lg:px-8">
 
-          <div className="flex items-center gap-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-4">
 
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="rounded-xl border border-white/10 bg-[#151522] p-2 text-gray-400 transition hover:border-violet-500/40 hover:text-white lg:hidden"
+              className="shrink-0 rounded-xl border border-white/10 bg-[#151522] p-2 text-gray-400 transition hover:border-violet-500/40 hover:text-white lg:hidden"
             >
               <span className="sr-only">Abrir menú</span>
               <Bars3Icon className="size-6" />
             </button>
 
-            <div className="lg:hidden">
-              <div className="w-28">
-                <Logo />
-              </div>
+            <div className="w-24 sm:w-28 lg:hidden">
+              <Logo />
             </div>
 
           </div>
 
-          <div className="flex items-center gap-3 sm:gap-5">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-5">
             <NotificationsPanel />
             <div className="h-7 w-px bg-white/10" />
             <UserMenu />
@@ -107,8 +105,10 @@ export default function DashboardPanel({ children }: DashboardPanelProps) {
 
         </header>
 
-        <main className="min-h-[calc(100vh-5rem)] px-5 py-8 sm:px-8">
-          {children}
+        <main className="min-h-[calc(100dvh-5rem)] w-full min-w-0 px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+          <div className="mx-auto w-full max-w-7xl">
+            {children}
+          </div>
         </main>
 
       </div>
