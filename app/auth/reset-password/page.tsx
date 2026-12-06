@@ -4,6 +4,7 @@ import { generatePageTitle } from "@/src/shared/utils/metadata";
 import Link from "next/link";
 import SetPasswordForm from "@/src/features/auth/components/SetPasswordForm";
 import { Suspense } from "react";
+import Spinner from "@/src/shared/components/ui/Spinner";
 
 export const metadata: Metadata = {
     title: generatePageTitle("Cambiar contraseña")
@@ -20,7 +21,13 @@ export default function ResetPasswordPage() {
                 </p>
             </div>
 
-            <Suspense fallback={<p className="text-center text-muted">Cargando formulario...</p>}>
+            <Suspense
+                fallback={
+                    <div className="flex justify-center py-8">
+                        <Spinner color="verde" size="lg" />
+                    </div>
+                }
+            >
                 <SetPasswordForm />
             </Suspense>
 

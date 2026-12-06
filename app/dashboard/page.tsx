@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import Heading from "@/src/shared/components/typography/Heading";
 import { Metadata } from "next";
 import { generatePageTitle } from "@/src/shared/utils/metadata";
+import Spinner from "@/src/shared/components/ui/Spinner";
 
 const title = "Panel de administración"
 
@@ -25,7 +26,13 @@ async function DashboardContent() {
 
 export default function DashboardPage() {
     return (
-        <Suspense fallback={<p>Cargando dashboard...</p>}>
+        <Suspense
+            fallback={
+                <div className="flex min-h-[50vh] items-center justify-center">
+                    <Spinner color="violeta" size="lg" />
+                </div>
+            }
+        >
             <DashboardContent />
         </Suspense>
     )

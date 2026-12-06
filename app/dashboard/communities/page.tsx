@@ -1,7 +1,10 @@
+import MyCommunities from "@/src/features/communities/components/MyCommunities"
 import Heading from "@/src/shared/components/typography/Heading"
+import Spinner from "@/src/shared/components/ui/Spinner"
 import { generatePageTitle } from "@/src/shared/utils/metadata"
 import { Metadata } from "next"
 import Link from "next/link"
+import { Suspense } from "react"
 
 const title = "Administra tus comunidades"
 
@@ -31,6 +34,16 @@ export default function CommunitiesPage() {
                     Comunidades a las que te uniste
                 </Link>
             </div>
+
+            <Suspense
+                fallback={
+                    <div className="flex justify-center py-12">
+                        <Spinner color="violeta" size="lg" />
+                    </div>
+                }
+            >
+                <MyCommunities />
+            </Suspense >
 
         </>
     )

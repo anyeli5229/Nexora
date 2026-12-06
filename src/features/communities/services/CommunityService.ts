@@ -1,3 +1,4 @@
+import { User } from "better-auth";
 import { CommunityInput } from "../schemas/communitySchema";
 import { communityRepository, ICommunityRepository } from "./CommunityRepository";
 
@@ -15,6 +16,10 @@ class CommunityService {
             createdBy: userId
         })
 
+    }
+
+    async getUserCommunities(user: User) {
+        console.log(user)
     }
 }
 
