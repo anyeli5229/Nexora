@@ -1,6 +1,8 @@
 import { User } from "better-auth";
 import { CommunityInput } from "../schemas/communitySchema";
 import { communityRepository, ICommunityRepository } from "./CommunityRepository";
+import { CommunityPolicy } from "../policies/CommunityPolicy";
+import { MembershipPolicy } from "../policies/MembershipPolicy";
 
 class CommunityService {
     constructor(
@@ -19,7 +21,29 @@ class CommunityService {
     }
 
     async getUserCommunities(user: User) {
-        console.log(user)
+        const communities = await this.communityRepository.findByUser(user.id)
+
+        const enriched = await Promise.all(communities.map(async(community) => {
+            const isMember = true
+            const isAdmin = CommunityPolicy.isAdmin(user, community)
+            return {
+                data: community,
+                context: {
+                    isMember,
+                    isAdmin
+                },
+                permissions: {
+                    canEdit: CommunityPolicy.canEdit(user, community),
+                    canDelete: CommunityPolicy.canDelete(user, community),
+                    canViewMembers: CommunityPolicy.canViewMembers(user, community),
+                    canJoin: MembershipPolicy.canJoin(isAdmin, isMember),
+                    canLeave: MembershipPolicy.canLeave(isAdmin, isMember)
+
+                }
+            }
+        }))
+
+        return enriched
     }
 }
 
