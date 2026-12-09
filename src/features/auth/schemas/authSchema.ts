@@ -36,7 +36,12 @@ export const setPasswordSchema = BaseAuthSchema.pick({
     path: ["passwordConfirmation"]
 })
 
+export const CheckPasswordSchema = z.object({
+    password: z.string().min(1, "Debes confirmar que eres tú")
+})
+
 export type RegisterInput = z.infer<typeof registerSchema>
 export type LoginInput = z.infer<typeof loginSchema>
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>
 export type SetPasswordInput = z.infer<typeof setPasswordSchema>
+export type CheckPasswordInput = z.infer<typeof CheckPasswordSchema>

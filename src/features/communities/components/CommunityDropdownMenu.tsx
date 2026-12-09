@@ -4,12 +4,16 @@ import Link from "next/link";
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import { EllipsisVerticalIcon } from "@heroicons/react/24/outline";
 import { SelectCommunity } from "../types/community.types";
+import { useCommunityStore } from "../stores/community.store";
 
 type Props = {
     community: SelectCommunity
 }
 
 export default function CommunityDropdownMenu({ community }: Props) {
+
+    const { setOpen, setCommunity } = useCommunityStore()
+
     return (
         <Menu as="div" className="relative flex-none">
             <MenuButton
@@ -56,7 +60,10 @@ export default function CommunityDropdownMenu({ community }: Props) {
                 <MenuItem>
                     <button
                         type="button"
-                        onClick={() => {}}
+                        onClick={() => {
+                            setOpen(true)
+                            setCommunity(community)
+                        }}
                         className="flex w-full items-center rounded-lg px-3 py-2.5 text-left text-sm text-red-400 transition-colors data-focus:bg-red-400/10 data-focus:text-red-300"
                     >
                         Eliminar comunidad

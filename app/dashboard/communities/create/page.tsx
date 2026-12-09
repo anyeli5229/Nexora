@@ -1,6 +1,8 @@
-import CreateCommunity from "@/src/features/communities/components/CreateCommunity"
+import { Suspense } from "react"
 import { requireAuth } from "@/src/lib/auth-server"
+import CreateCommunity from "@/src/features/communities/components/CreateCommunity"
 import Heading from "@/src/shared/components/typography/Heading"
+import Spinner from "@/src/shared/components/ui/Spinner"
 import { generatePageTitle } from "@/src/shared/utils/metadata"
 import { Metadata } from "next"
 import Link from "next/link"
@@ -12,13 +14,26 @@ export const metadata: Metadata = {
     title: generatePageTitle(title)
 }
 
-export default async function CreateCommunityPage() {
-
-    const { session } = await requireAuth()
-    if (!session) redirect("/auth/login")
-        
+export default function CreateCommunityPage() {
     return (
+        <Suspense
+            fallback={
+                <div className="flex min-h-[50vh] items-center justify-center">
+                    <Spinner color="violeta" size="lg" />
+                </div>
+            }
+        >
+            <CreateCommunityContent />
+        </Suspense>
+    )
+}
 
+async function CreateCommunityContent() {
+    const { session } = await requireAuth()
+
+    if (!session) redirect("/auth/login")
+
+    return (
         <>
             <Heading className="text-center">{title}</Heading>
 
@@ -30,7 +45,6 @@ export default async function CreateCommunityPage() {
             </Link>
 
             <CreateCommunity />
-
         </>
     )
 }

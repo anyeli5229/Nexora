@@ -1,3 +1,4 @@
+import DeleteCommunityModal from "@/src/features/communities/components/DeleteCommunityModal"
 import MyCommunities from "@/src/features/communities/components/MyCommunities"
 import Heading from "@/src/shared/components/typography/Heading"
 import Spinner from "@/src/shared/components/ui/Spinner"
@@ -44,6 +45,8 @@ export default function CommunitiesPage() {
             >
                 <MyCommunities />
             </Suspense >
+
+            <DeleteCommunityModal/>
 
         </>
     )
