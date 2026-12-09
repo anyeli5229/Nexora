@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 }
 
 async function DashboardContent() {
-    const { isAuth } = await requireAuth();
+    const { isAuth } = await requireAuth()
 
     if (!isAuth) {
-        redirect("/auth/login");
+        redirect("/auth/login")
     }
 
     return (

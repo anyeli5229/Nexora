@@ -13,8 +13,9 @@ type FormDropzoneProps = {
 
 export default function FormDropzone({ color = "azul" }: FormDropzoneProps) {
 
-    const { formState: { errors }, setValue, clearErrors } = useFormContext<CommunityInput>()
+    const { formState: { errors }, setValue, clearErrors, getValues } = useFormContext<CommunityInput>()
     const [uploadedImage, setUploadedImage] = useState<string | null>(null)
+    const currentImage = getValues("image") ? getValues("image") : null
 
     const colorMap = {
         azul: {
@@ -50,7 +51,7 @@ export default function FormDropzone({ color = "azul" }: FormDropzoneProps) {
             <UploadDropZone
                 endpoint="nexoraUploader"
                 onClientUploadComplete={(res) => {
-                    if(res[0].ufsUrl){
+                    if (res[0].ufsUrl) {
                         setUploadedImage(res[0].ufsUrl)
                         setValue("image", res[0].ufsUrl)
                         clearErrors("image")
@@ -101,6 +102,20 @@ export default function FormDropzone({ color = "azul" }: FormDropzoneProps) {
                     <Image
                         className="mx-auto"
                         src={uploadedImage}
+                        alt="Imagen publicada"
+                        width={300}
+                        height={200}
+                    />
+                </>
+            )}
+
+            {currentImage && !uploadedImage && (
+                <>
+
+                    <p className="my-4 block text-sm font-medium tracking-wide text-foreground">Imagen actual:</p>
+                    <Image
+                        className="mx-auto"
+                        src={currentImage}
                         alt="Imagen publicada"
                         width={300}
                         height={200}

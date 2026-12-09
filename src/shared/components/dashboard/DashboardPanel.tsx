@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel, TransitionChild } from '@headlessui/react'
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
 import Logo from '../ui/Logo'
@@ -9,6 +9,7 @@ import UserMenu from './UserMenu'
 import MobileSidebar from './MobileSidebar'
 import DashboardNavigation from './DashboardNavigation'
 import type { ReactNode } from "react";
+import Spinner from '../ui/Spinner'
 
 type DashboardPanelProps = {
   children: ReactNode;
@@ -64,7 +65,15 @@ export default function DashboardPanel({ children }: DashboardPanelProps) {
         </div>
 
         <div className="flex flex-1 flex-col overflow-y-auto px-5">
-          <DashboardNavigation />
+          <Suspense
+            fallback={
+              <div className="flex flex-1 items-center justify-center py-6">
+                <Spinner color="azul" size="sm" />
+              </div>
+            }
+          >
+            <DashboardNavigation />
+          </Suspense>
         </div>
 
         <div className="border-t border-white/10 px-6 py-5">

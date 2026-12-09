@@ -1,4 +1,6 @@
+import { Suspense } from 'react'
 import Logo from '../ui/Logo'
+import Spinner from '../ui/Spinner'
 import DashboardNavigation from './DashboardNavigation'
 
 export default function MobileSidebar() {
@@ -12,7 +14,15 @@ export default function MobileSidebar() {
             </div>
 
             <div className="flex flex-1 flex-col py-7">
-                <DashboardNavigation />
+                <Suspense
+                    fallback={
+                        <div className="flex flex-1 items-center justify-center py-6">
+                            <Spinner color="azul" size="sm" />
+                        </div>
+                    }
+                >
+                    <DashboardNavigation />
+                </Suspense>
             </div>
 
             <div className="shrink-0 border-t border-white/10 pt-5">

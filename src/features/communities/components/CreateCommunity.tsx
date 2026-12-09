@@ -14,7 +14,7 @@ export default function CreateCommunity() {
     resolver: zodResolver(CommunitySchema),
     mode: "all",
     defaultValues: {
-      name: "", description: ""
+      name: "", description: "", image: ""
     }
   })
 
