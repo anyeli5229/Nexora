@@ -42,7 +42,7 @@ async function EditCommunityContent({ params }: { params: Promise<{ id: string }
 
     const { id } = await params
     const community = await communityService.getCommunityDetails(id, session.user)
-    if (!community.permissions.canEdit) redirect("/dashboard/communities")
+    if (!community.permissions?.canEdit) redirect("/dashboard/communities")
 
     return (
         <>

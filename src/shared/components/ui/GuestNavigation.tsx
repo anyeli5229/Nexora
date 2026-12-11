@@ -6,7 +6,7 @@ export default function GuestNavigation() {
         <nav className="flex items-center justify-center gap-3 mt-5 md:mt-0">
             <Link
                 href="/auth/login"
-                className="rounded-lg px-4 py-2.5 text-sm font-medium text-muted transition-colors duration-200 hover:bg-surface hover:text-foreground"
+                className="rounded-lg px-4 py-2.5 text-sm font-medium text-muted transition-colors duration-200 hover:bg-surface hover:text-foreground hover:shadow-md hover:shadow-cyan-300"
             >
                 Iniciar sesión
             </Link>

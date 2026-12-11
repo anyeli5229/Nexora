@@ -10,7 +10,7 @@ type CommunityItemProps = {
 export default function CommunityItem({ community }: CommunityItemProps) {
     const { data, context } = community
 
-    const href = `/dashboard/communities/${data.id}`
+    const href = `/communities/${data.id}`
 
     return (
         <li className="group overflow-hidden rounded-2xl border border-white/10 bg-[#151522]/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/40 hover:bg-[#1A1A2A] hover:shadow-xl hover:shadow-cyan-950/20">
