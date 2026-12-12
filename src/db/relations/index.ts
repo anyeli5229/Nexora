@@ -1,7 +1,7 @@
 import { defineRelations } from "drizzle-orm";
-import { users, sessions, accounts, verifications } from "../schemas/auth";
+import * as schema from "../schemas";
 
-export const relations = defineRelations({users, sessions, accounts, verifications}, (r) => ({
+export const relations = defineRelations(schema, (r) => ({
   users: {
     sessions: r.many.sessions({
       from: r.users.id,
@@ -24,4 +24,16 @@ export const relations = defineRelations({users, sessions, accounts, verificatio
       to: r.users.id
     })
   },
+  communityMembers: {
+    community: r.one.community({
+      from: r.communityMembers.communityId,
+      to: r.community.id,
+      optional: false
+    }),
+    user: r.one.users({//Puede llevar el nombre que sea, ya que es una relación
+      from: r.communityMembers.userId,
+      to: r.users.id,
+      optional: false   
+    })
+  }
 }));

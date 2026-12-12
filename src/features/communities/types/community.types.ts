@@ -1,7 +1,15 @@
-import { community } from "@/src/db/schemas"
+import { community, communityMembers } from "@/src/db/schemas"
+import { User } from "../../auth/types/auth.types"
 
 export type InsertCommunity = typeof community.$inferInsert
 export type SelectCommunity = typeof community.$inferSelect
+
+export type SelectCommunityMembers = typeof communityMembers.$inferSelect
+
+export type JoinedCommunity = SelectCommunityMembers & {
+    community: SelectCommunity,
+    user: User
+}
 
 // type InsertCommunity = InferInsertModel<typeof community>//Para definir types
 // type SelectCommunity = InferSelectModel<typeof community>//Para hacer consultas o definir las respuestas (tipos)

@@ -4,6 +4,7 @@ import { UserPlusIcon, XMarkIcon } from "@heroicons/react/24/outline"
 import { CommunityPermissions } from "../types/community.types"
 import { useState } from "react"
 import { toggleMembershipAction } from "../actions/membership-action"
+import toast from "react-hot-toast"
 
 
 type CommunityMembershipProps = {
@@ -17,7 +18,12 @@ export default function CommunityMembership({ permission, communityId }: Communi
     const [canLeave, setCanLeave] = useState(permission.canLeave)
 
     const handleClick = async () => {
-        await toggleMembershipAction(communityId)
+        const response = await toggleMembershipAction(communityId)
+        if(response?.success) {
+            toast.success(response.message)
+            setCanJoin(response.newPermissions.canJoin)
+            setCanLeave(response.newPermissions.canLeave)
+        }
     }
     return (
         <div className="flex flex-wrap items-center gap-3">

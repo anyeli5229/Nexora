@@ -4,13 +4,18 @@ import { requireAuth } from "@/src/lib/auth-server"
 import { membershipService } from "../services/MembershipService"
 
 export async function toggleMembershipAction(communityId: string) {
-    const {session} = await requireAuth()
+    const { session } = await requireAuth()
     if (!session) {
         return {
-            error: "Hubo un error",
-            success: ""
+            success: false,
+            message: "Debes iniciar sesión para realizar esta acción",
+            newPermissions: {
+                canJoin: false,
+                canLeave: false
+            }
         }
     }
 
-    await membershipService.togleMembership(communityId, session.user)
+    const response = await membershipService.togleMembership(communityId, session.user)
+    return response
 }

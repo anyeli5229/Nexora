@@ -6,10 +6,12 @@ import { MembershipPolicy } from "../policies/MembershipPolicy";
 import { notFound } from "next/navigation";
 import { checkPassword } from "@/src/shared/utils/auth";
 import { deleteUTFiles } from "@/src/lib/uploadthing-server";
+import { IMembershipRepository, membershipRepository } from "./MembershipRepository";
 
 class CommunityService {
     constructor(
-        private communityRepository: ICommunityRepository
+        private communityRepository: ICommunityRepository,
+        private membershipRepository : IMembershipRepository
     ) { }
 
     async createCommunity(data: CommunityInput, userId: string) {
@@ -27,7 +29,7 @@ class CommunityService {
         const communities = await this.communityRepository.findByUser(user.id)
 
         const enriched = await Promise.all(communities.map(async (community) => {
-            const isMember = true
+            const isMember = await this.membershipRepository.isMember(community.id, user.id)
             const isAdmin = CommunityPolicy.isAdmin(user, community)
             return {
                 data: community,
@@ -39,8 +41,8 @@ class CommunityService {
                     canEdit: CommunityPolicy.canEdit(user, community),
                     canDelete: CommunityPolicy.canDelete(user, community),
                     canViewMembers: CommunityPolicy.canViewMembers(user, community),
-                    canJoin: MembershipPolicy.canJoin(isAdmin, isMember),
-                    canLeave: MembershipPolicy.canLeave(isAdmin, isMember)
+                    canJoin: MembershipPolicy.canJoin(user, community, isMember),
+                    canLeave: MembershipPolicy.canLeave(user, community, isMember)
 
                 }
             }
@@ -65,7 +67,7 @@ class CommunityService {
             }
         }
         const isAdmin = CommunityPolicy.isAdmin(user, community)
-        const isMember = false
+        const isMember = await this.membershipRepository.isMember(community.id, user.id)
 
         return {
             data: community,
@@ -77,8 +79,8 @@ class CommunityService {
                 canEdit: CommunityPolicy.canEdit(user, community),
                 canDelete: CommunityPolicy.canDelete(user, community),
                 canViewMembers: CommunityPolicy.canViewMembers(user, community),
-                canJoin: MembershipPolicy.canJoin(isAdmin, isMember),
-                canLeave: MembershipPolicy.canLeave(isAdmin, isMember)
+                canJoin: MembershipPolicy.canJoin(user, community, isMember),
+                canLeave: MembershipPolicy.canLeave(user, community, isMember)
 
             }
         }
@@ -117,4 +119,4 @@ class CommunityService {
     }
 }
 
-export const communityService = new CommunityService(communityRepository)
+export const communityService = new CommunityService(communityRepository, membershipRepository)

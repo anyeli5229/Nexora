@@ -37,7 +37,6 @@ async function CommunityPageContent({ params }: { params: Promise<{ id: string }
     const session = await getServerSession()
     const community = await communityService.getCommunityDetails(id, session?.user)
 
-    console.log(community)
     return (
         <main className="mx-auto min-h-screen max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
 
