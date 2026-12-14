@@ -4,24 +4,24 @@ import { Suspense, useState } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel, TransitionChild } from '@headlessui/react'
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
 import Logo from '../ui/Logo'
-import NotificationsPanel from './NotificationsPanel'
 import UserMenu from './UserMenu'
 import MobileSidebar from './MobileSidebar'
 import DashboardNavigation from './DashboardNavigation'
 import type { ReactNode } from "react";
 import Spinner from '../ui/Spinner'
 
+
 type DashboardPanelProps = {
-  children: ReactNode;
+  children: ReactNode
+  notifications: ReactNode
 }
 
-export default function DashboardPanel({ children }: DashboardPanelProps) {
+export default function DashboardPanel({ children, notifications }: DashboardPanelProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
     <div className="min-h-screen w-full mx-auto bg-[#09090F] text-[#F4F4F8]">
 
-      {/* Mobile sidebar */}
       <Dialog
         open={sidebarOpen}
         onClose={setSidebarOpen}
@@ -55,7 +55,6 @@ export default function DashboardPanel({ children }: DashboardPanelProps) {
         </div>
       </Dialog>
 
-      {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-white/10 bg-[#151522] lg:flex">
 
         <div className="flex h-24 items-center justify-center px-4">
@@ -83,10 +82,7 @@ export default function DashboardPanel({ children }: DashboardPanelProps) {
         </div>
       </aside>
 
-      {/* Main area */}
       <div className="lg:pl-72">
-
-        {/* Topbar */}
         <header className="sticky top-0 z-30 flex h-20 items-center justify-between gap-3 border-b border-white/10 bg-[#09090F]/85 px-3 backdrop-blur-xl sm:px-6 lg:px-8">
 
           <div className="flex min-w-0 items-center gap-2 sm:gap-4">
@@ -107,7 +103,7 @@ export default function DashboardPanel({ children }: DashboardPanelProps) {
           </div>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-5">
-            <NotificationsPanel />
+            {notifications}
             <div className="h-7 w-px bg-white/10" />
             <UserMenu />
           </div>
