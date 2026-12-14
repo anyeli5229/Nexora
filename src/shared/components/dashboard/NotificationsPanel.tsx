@@ -1,15 +1,39 @@
 "use client"
 
+import { SelectNotifications } from "@/src/features/notifications/types/notifications.types"
+import { useSession } from "@/src/lib/auth-client"
 import { BellIcon } from "@heroicons/react/24/outline"
 import Link from "next/link"
-import { Suspense, use } from "react"
+import Pusher from "pusher-js"
+import { Suspense, use, useEffect, useState } from "react"
 
 type NotificationsPanelProps = {
     notificationsPromise: Promise<number>
 }
 
 function NotificationCount({ notificationsPromise }: NotificationsPanelProps) {
-    const totalNotifications = use(notificationsPromise)
+    const unreadNotifications : number = use(notificationsPromise)
+    const [totalNotifications, setTotalNotifications] = useState(unreadNotifications)
+
+    const { data } = useSession()
+
+    useEffect(() => {
+        const pusher = new Pusher(process.env.NEXT_PUBLIC_PUSHER_KEY!, {
+            cluster: process.env.NEXT_PUBLIC_PUSHER_CLUSTER!
+        })
+
+        const id = `notification-channel-${data?.user.id}`
+        const channel = pusher.subscribe(id)
+        channel.bind("new-notification", () => {
+            setTotalNotifications((prev) => prev + 1)
+        })
+
+        return () => {
+            channel.unbind_all()
+            channel.unsubscribe()
+        }
+
+    }, [data])
 
     return (
         <Link

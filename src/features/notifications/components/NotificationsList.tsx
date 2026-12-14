@@ -1,5 +1,10 @@
+"use client"
+
 import { formatCreatedDate } from "@/src/shared/utils/date"
 import { SelectNotifications } from "../types/notifications.types"
+import { useEffect, useState } from "react"
+import { useSession } from "@/src/lib/auth-client"
+import Pusher from "pusher-js"
 
 type NotificationsListProps = {
     notifications: SelectNotifications[]
@@ -7,11 +12,33 @@ type NotificationsListProps = {
 
 export default function NotificationsList({ notifications }: NotificationsListProps) {
 
+    const [unreadNotifications, setUnreadNotifications] = useState(notifications)
+
+        const { data } = useSession()
+    
+        useEffect(() => {
+            const pusher = new Pusher(process.env.NEXT_PUBLIC_PUSHER_KEY!, {
+                cluster: process.env.NEXT_PUBLIC_PUSHER_CLUSTER!
+            })
+    
+            const id = `notification-channel-${data?.user.id}`
+            const channel = pusher.subscribe(id)
+            channel.bind("new-notification", (notification: SelectNotifications) => {
+                setUnreadNotifications((prev) => [notification, ...prev])
+            })
+    
+            return () => {
+                channel.unbind_all()
+                channel.unsubscribe()
+            }
+    
+        }, [data])
+
     return (
         <div>
-            {notifications.length ? (
+            {unreadNotifications.length ? (
                 <div className="mx-auto mt-8 flex w-full max-w-4xl flex-col gap-3">
-                    {notifications.map((notification) => (
+                    {unreadNotifications.map((notification) => (
                         <article
                             key={notification.id}
                             className={`group rounded-xl border px-4 py-4 transition-all duration-300 hover:-translate-y-0.5 ${notification.read

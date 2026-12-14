@@ -3,13 +3,13 @@ import { IMembershipRepository, membershipRepository } from "./MembershipReposit
 import { communityRepository, ICommunityRepository } from "./CommunityRepository";
 import { MembershipPolicy } from "../policies/MembershipPolicy";
 import { CommunityPolicy } from "../policies/CommunityPolicy";
-import { INotificationsRepository, notificationsRepository } from "../../notifications/services/NotificationsRespository";
+import { INotificationsService, notificationsService } from "../../notifications/services/NotificationsService";
 
 class MembershipService {
     constructor(
         private membershipRepository: IMembershipRepository,
         private communityRepository: ICommunityRepository,
-        private notificationsRepository: INotificationsRepository
+        private notificationsService: INotificationsService
     ) { }
 
     async togleMembership(communityId: string, user: User) {
@@ -31,7 +31,7 @@ class MembershipService {
 
             await this.membershipRepository.addMember(community.id, user.id)
 
-            const notification = await this.notificationsRepository.create({
+            await this.notificationsService.createAndNotify({
                 userId: community.createdBy,
                 actorName: user.name,
                 message: "se unió a tu comunidad",
@@ -92,4 +92,4 @@ class MembershipService {
     }
 }
 
-export const membershipService = new MembershipService(membershipRepository, communityRepository, notificationsRepository)
+export const membershipService = new MembershipService(membershipRepository, communityRepository, notificationsService)
