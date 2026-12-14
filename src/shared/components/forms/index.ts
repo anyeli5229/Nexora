@@ -4,6 +4,7 @@ import FormLabel from "./FormLabel";
 import FormSubmit from "./FormSubmit";
 import FormError from "./FormError";
 import FormTextArea from "./FormTextArea";
+import FormToggle from "./FormToggle";
 
 export {
     Form,
@@ -11,5 +12,6 @@ export {
     FormLabel,
     FormSubmit,
     FormError,
-    FormTextArea
+    FormTextArea,
+    FormToggle
 }
