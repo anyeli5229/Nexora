@@ -7,6 +7,7 @@ import { Suspense } from "react"
 import Image from "next/image"
 import { generatePageTitle } from "@/src/shared/utils/metadata"
 import { Metadata } from "next"
+import { pluralize } from "@/src/shared/utils/string"
 
 
 export async function generateMetadata(props: PageProps<"/dashboard/communities/[id]/edit">) : Promise<Metadata> {
@@ -179,7 +180,7 @@ async function CommunityPageContent({ params }: { params: Promise<{ id: string }
                                         Miembros
                                     </p>
                                     <p className="mt-1 text-xs text-gray-500">
-                                        Información próximamente
+                                        {community.memberCount} {pluralize("Miembro", community.memberCount)}
                                     </p>
                                 </div>
                             </div>

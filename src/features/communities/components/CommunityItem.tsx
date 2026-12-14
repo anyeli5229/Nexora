@@ -2,9 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { CommunityWithPermission } from "../types/community.types";
 import CommunityDropdownMenu from "./CommunityDropdownMenu";
+import { pluralize } from "@/src/shared/utils/string";
 
 type CommunityItemProps = {
-    community: CommunityWithPermission;
+    community: CommunityWithPermission
 }
 
 export default function CommunityItem({ community }: CommunityItemProps) {
@@ -52,11 +53,7 @@ export default function CommunityItem({ community }: CommunityItemProps) {
 
                     <div className="mt-3 flex flex-wrap items-center gap-2">
                         <span className="text-xs text-gray-500">
-                            {context.isAdmin
-                                ? "Administrador"
-                                : context.isMember
-                                    ? "Miembro"
-                                    : "Comunidad"}
+                            {community.memberCount} {pluralize("Miembro", community.memberCount)}
                         </span>
                     </div>
                 </div>

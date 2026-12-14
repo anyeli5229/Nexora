@@ -3,11 +3,13 @@ import { IMembershipRepository, membershipRepository } from "./MembershipReposit
 import { communityRepository, ICommunityRepository } from "./CommunityRepository";
 import { MembershipPolicy } from "../policies/MembershipPolicy";
 import { CommunityPolicy } from "../policies/CommunityPolicy";
+import { INotificationsRepository, notificationsRepository } from "../../notifications/services/NotificationsRespository";
 
 class MembershipService {
     constructor(
         private membershipRepository: IMembershipRepository,
-        private communityRepository: ICommunityRepository
+        private communityRepository: ICommunityRepository,
+        private notificationsRepository: INotificationsRepository
     ) { }
 
     async togleMembership(communityId: string, user: User) {
@@ -26,7 +28,16 @@ class MembershipService {
 
         //unirse y evitar usuarios duplicados
         if (MembershipPolicy.canJoin(user, community, isMember)) {
+
             await this.membershipRepository.addMember(community.id, user.id)
+
+            const notification = await this.notificationsRepository.create({
+                userId: community.createdBy,
+                actorName: user.name,
+                message: "se unió a tu comunidad",
+                target: community.name
+            })
+
             return {
                 success: true,
                 message: `Te has unido a la comunidad: ${community.name}`,
@@ -57,8 +68,11 @@ class MembershipService {
         const enriched = await Promise.all(communities.map(async ({community}) => {
             const isMember = await this.membershipRepository.isMember(community.id, user.id)
             const isAdmin = CommunityPolicy.isAdmin(user, community)
+            const memberCount = await this.membershipRepository.getMemberCount(community.id)
+
             return {
                 data: community,
+                memberCount,
                 context: {
                     isMember,
                     isAdmin
@@ -78,4 +92,4 @@ class MembershipService {
     }
 }
 
-export const membershipService = new MembershipService(membershipRepository, communityRepository)
+export const membershipService = new MembershipService(membershipRepository, communityRepository, notificationsRepository)

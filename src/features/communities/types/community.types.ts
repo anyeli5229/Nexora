@@ -29,6 +29,7 @@ export type CommunityContext = {
 
 export type CommunityWithPermission = {
     data: SelectCommunity,
+    memberCount: number,
     context: CommunityContext,
     permissions: CommunityPermissions
 }

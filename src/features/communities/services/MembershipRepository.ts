@@ -1,6 +1,6 @@
 import { db } from "@/src/db"
 import { communityMembers } from "@/src/db/schemas"
-import { eq, and } from "drizzle-orm"
+import { eq, and, count } from "drizzle-orm"
 import { JoinedCommunity } from "../types/community.types"
 
 export interface IMembershipRepository {
@@ -8,6 +8,7 @@ export interface IMembershipRepository {
     removeMember(communityId: string, userId: string): Promise<void>
     isMember(communityId: string, userId: string): Promise<boolean>
     findJoinedCommunities(userId: string) : Promise<JoinedCommunity[]>
+    getMemberCount(communityId: string): Promise<number>
 }
 
 class MembershipRepository implements IMembershipRepository {
@@ -48,6 +49,14 @@ class MembershipRepository implements IMembershipRepository {
         })
 
         return result
+    }
+
+    async getMemberCount(communityId: string): Promise<number> {
+        const [result] = await db.select({total: count()}).from(communityMembers).where(
+            eq(communityMembers.communityId, communityId)
+        )
+
+        return result.total
     }
 }
 
