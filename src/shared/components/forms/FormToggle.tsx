@@ -2,7 +2,7 @@ import { InputHTMLAttributes } from "react";
 
 type Props = InputHTMLAttributes<HTMLInputElement>;
 
-export default function FormToggle(props: Props) {
+export function FormToggle(props: Props) {
   return (
     <label className="relative inline-flex shrink-0 cursor-pointer items-center">
       <input

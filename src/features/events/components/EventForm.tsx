@@ -1,5 +1,6 @@
 
 import { FormInput, FormLabel, FormTextArea, FormToggle } from "@/shared/components/forms";
+import CommunityFormField from "./CommunityFormField";
 
 export default function EventForm() {
     return (
@@ -32,6 +33,8 @@ export default function EventForm() {
                         />
                     </div>
 
+                    <CommunityFormField/>
+                    
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         <div className="space-y-2">
                             <FormLabel htmlFor="availableSeats">Cupo disponible</FormLabel>
@@ -67,7 +70,7 @@ export default function EventForm() {
                         </div>
                     </div>
 
-                    <div className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#0D0D16] p-4 transition-colors hover:border-pink-400/30">
+                    <div className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-surface p-4 transition-colors hover:border-pink-400">
                         <div className="space-y-1">
                             <p className="font-medium text-white">Evento virtual</p>
                             <p className="text-sm text-gray-400">

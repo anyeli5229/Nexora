@@ -3,7 +3,7 @@ import { FormHTMLAttributes } from "react"
 
 type FormProps = FormHTMLAttributes<HTMLFormElement>
 
-export default function Form(props: FormProps) {
+export function Form(props: FormProps) {
     
     const {className} = props
     

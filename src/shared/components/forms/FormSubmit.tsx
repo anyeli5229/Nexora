@@ -5,7 +5,7 @@ type FormSubmitProps = InputHTMLAttributes<HTMLInputElement> & {
     color?: "azul" | "rosa" | "verde" | "violeta"
 }
 
-export default function FormSubmit({ className, disabled, color = "azul", ...props }: FormSubmitProps) {
+export function FormSubmit({ className, disabled, color = "azul", ...props }: FormSubmitProps) {
     const colorMap : Record<string, string> = {
         azul: "from-cyan-400 via-indigo-500 to-violet-500 shadow-cyan-500/20 hover:shadow-cyan-500/40",
         rosa: "from-pink-500 via-fuchsia-500 to-violet-500 shadow-pink-500/20 hover:shadow-pink-500/40",

@@ -1,5 +1,4 @@
-
-export default function FormError({ children }: { children: React.ReactNode }) {
+export  function FormError({ children }: { children: React.ReactNode }) {
     return (
         <p className="mt-2 flex items-start gap-2 rounded-lg border border-rose-500/20 bg-rose-500/5 px-3 py-2 text-sm text-rose-400">
 

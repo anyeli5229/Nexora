@@ -5,7 +5,7 @@ type FormTextAreaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
     color?: "azul" | "rosa" | "verde" | "violeta";
 }
 
-export default function FormTextArea({ className, color = "azul", ...props }: FormTextAreaProps) {
+export function FormTextArea({ className, color = "azul", ...props }: FormTextAreaProps) {
 
     const colorMap = {
         azul: "hover:border-cyan-400 focus:border-cyan-400 focus:ring-cyan-400/20",

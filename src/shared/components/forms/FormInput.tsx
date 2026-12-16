@@ -5,7 +5,7 @@ type FormInputProps = InputHTMLAttributes<HTMLInputElement> & {
   color?: "azul" | "rosa" | "verde" | "violeta"
 }
 
-export default function FormInput({ className, color = "azul", ...props} : FormInputProps) {
+export function FormInput({ className, color = "azul", ...props} : FormInputProps) {
 
   const colorMap = {
     azul: "hover:border-cyan-400 focus:border-cyan-400 focus:ring-cyan-400/20",
