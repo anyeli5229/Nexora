@@ -1,8 +1,16 @@
-
-import { FormInput, FormLabel, FormTextArea, FormToggle } from "@/shared/components/forms";
+import { FormError, FormInput, FormLabel, FormTextArea, FormToggle } from "@/shared/components/forms";
 import CommunityFormField from "./CommunityFormField";
+import CategoryFormField from "./CategoryFormField";
+import dynamic from "next/dynamic";
+import { useFormContext } from "react-hook-form";
+import { EventInput } from "../schemas/eventSchema";
+
+const DinamicLocationPicker = dynamic(() => import("./LocationPicker"), { ssr: false })
 
 export default function EventForm() {
+
+    const { register, watch, formState: { errors }, setValue } = useFormContext<EventInput>()
+    
     return (
         <div className="mx-auto w-full max-w-4xl space-y-8">
 
@@ -16,25 +24,30 @@ export default function EventForm() {
                         <FormLabel htmlFor="title">Nombre del evento</FormLabel>
                         <FormInput
                             id="title"
-                            name="title"
                             type="text"
                             placeholder="Ej. Taller de robótica"
                             color="rosa"
+                            {...register("title")}
                         />
+
+                        {errors.title && <FormError>{errors.title.message}</FormError>}
                     </div>
 
                     <div className="space-y-2">
                         <FormLabel htmlFor="details">Descripción</FormLabel>
                         <FormTextArea
                             id="details"
-                            name="details"
                             placeholder="Cuéntanos de qué trata tu evento..."
                             color="rosa"
+                            {...register("details")}
                         />
+
+                        {errors.details && <FormError>{errors.details.message}</FormError>}
                     </div>
 
-                    <CommunityFormField/>
-                    
+                    <CategoryFormField />
+                    <CommunityFormField />
+
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         <div className="space-y-2">
                             <FormLabel htmlFor="availableSeats">Cupo disponible</FormLabel>
@@ -42,10 +55,11 @@ export default function EventForm() {
                                 type="number"
                                 min={1}
                                 id="availableSeats"
-                                name="availableSeats"
                                 placeholder="Ej. 30"
                                 color="rosa"
+                                {...register("availableSeats")}
                             />
+                            {errors.availableSeats && <FormError>{errors.availableSeats.message}</FormError>}
                         </div>
 
                         <div className="space-y-2">
@@ -53,9 +67,10 @@ export default function EventForm() {
                             <FormInput
                                 type="date"
                                 id="date"
-                                name="date"
                                 color="rosa"
+                                {...register("date")}
                             />
+                            {errors.date && <FormError>{errors.date.message}</FormError>}
                         </div>
 
                         <div className="space-y-2">
@@ -64,9 +79,10 @@ export default function EventForm() {
                                 type="time"
                                 step={1800}
                                 id="time"
-                                name="time"
                                 color="rosa"
+                                {...register("time")}
                             />
+                            {errors.time && <FormError>{errors.time.message}</FormError>}
                         </div>
                     </div>
 
@@ -96,12 +112,14 @@ export default function EventForm() {
                     <FormLabel htmlFor="place_name">Nombre del lugar</FormLabel>
                     <FormInput
                         id="place_name"
-                        name="place_name"
                         type="text"
                         placeholder="Ej. Centro de convenciones"
                         color="rosa"
+                        className="mb-7"
                     />
+                    <DinamicLocationPicker />
                 </div>
+
             </fieldset>
 
         </div>
