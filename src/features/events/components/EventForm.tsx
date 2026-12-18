@@ -14,7 +14,7 @@ type EventFormProps = {
     categoriesPromise: Promise<categoriesPromiseType[]>
 }
 
-export default function EventForm({communitiesPromise, categoriesPromise} : EventFormProps) {
+export default function EventForm({ communitiesPromise, categoriesPromise }: EventFormProps) {
 
     const { register, watch, formState: { errors }, setValue } = useFormContext<EventInput>()
     const isVirual = watch("virtual")
@@ -54,10 +54,10 @@ export default function EventForm({communitiesPromise, categoriesPromise} : Even
                     </div>
 
                     <FormLabel>Imagen del evento</FormLabel>
-                    <FormDropzone color="rosa"/>
+                    <FormDropzone color="rosa" />
 
-                    <CategoryFormField categoriesPromise={categoriesPromise}/>
-                    <CommunityFormField communitiesPromise={communitiesPromise}/>
+                    <CategoryFormField categoriesPromise={categoriesPromise} />
+                    <CommunityFormField communitiesPromise={communitiesPromise} />
 
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         <div className="space-y-2">
@@ -142,7 +142,35 @@ export default function EventForm({communitiesPromise, categoriesPromise} : Even
 
                         <FormLabel htmlFor="adress">Ubicación del evento</FormLabel>
                         <DinamicLocationPicker />
-                        
+
+                        {"location" in errors && (
+                            <div className="space-y-1">
+                                {errors.location?.city && (
+                                    <FormError>
+                                        Ciudad: {errors.location.city.message}
+                                    </FormError>
+                                )}
+
+                                {errors.location?.country && (
+                                    <FormError>
+                                        País: {errors.location.country.message}
+                                    </FormError>
+                                )}
+
+                                {errors.location?.lat && (
+                                    <FormError>
+                                        Latitud: {errors.location.lat.message}
+                                    </FormError>
+                                )}
+
+                                {errors.location?.lng && (
+                                    <FormError>
+                                        Longitud: {errors.location.lng.message}
+                                    </FormError>
+                                )}
+                            </div>
+                        )}
+
                     </div>
 
                 </fieldset>

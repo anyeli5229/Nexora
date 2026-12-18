@@ -12,6 +12,10 @@ export type InsertEvent = InsertBasicEvent & {
     location?: Omit<InsertEventLocation, "eventId" | "id">
 }
 
+export type SelectEvent = SelectBasicEvent & {
+    location?: SelectEventLocation
+}
+
 export type communitiesPromiseType = {
     id: string
     name: string

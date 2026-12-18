@@ -4,7 +4,7 @@ import { Form, FormSubmit } from "@/src/shared/components/forms"
 import EventForm from "./EventForm"
 import { FormProvider, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { EventInput, EventSchema } from "../schemas/eventSchema"
+import { EventInput, EventOutput, EventSchema } from "../schemas/eventSchema"
 import { categoriesPromiseType, communitiesPromiseType } from "../types/events.types"
 import { createEventAction } from "../actions/event-actions"
 import toast from "react-hot-toast"
@@ -17,7 +17,8 @@ type CreateEventProps = {
 
 export default function CreateEvent({ communitiesPromise, categoriesPromise }: CreateEventProps) {
 
-  const methods = useForm<EventInput>({
+  //useForm<TFieldValues, TContext, TTransformedValues>()
+  const methods = useForm<EventInput, undefined, EventOutput>({
     resolver: zodResolver(EventSchema),
     mode: 'all',
     defaultValues: {
@@ -25,7 +26,7 @@ export default function CreateEvent({ communitiesPromise, categoriesPromise }: C
       details: '',
       categoryId: '',
       communityId: '',
-      availableSeats: 0,
+      availableSeats: '',
       date: '',
       time: '',
       image: '',
@@ -41,13 +42,11 @@ export default function CreateEvent({ communitiesPromise, categoriesPromise }: C
     }
   })
 
-  const onSubmit = async (data: EventInput) => {
+  // Evento que permite a los amantes de la programación en React compartir sus conocimientos, gustos y divertirse entre ellos.
+  const onSubmit = async (data: EventOutput) => {
     const { error, success } = await createEventAction(data)
-    if (error) {
-      toast.error(error)
-    }
 
-    // Evento que permite a los amantes de la programación en React compartir sus conocimientos, gustos y divertirse entre ellos.
+    if (error) toast.error(error)
 
     if (success) {
       toast.success(success)
@@ -59,7 +58,7 @@ export default function CreateEvent({ communitiesPromise, categoriesPromise }: C
   return (
     <FormProvider {...methods}>
       <Form onSubmit={methods.handleSubmit(onSubmit)} noValidate>
-        <EventForm communitiesPromise={communitiesPromise} categoriesPromise={categoriesPromise}/>
+        <EventForm communitiesPromise={communitiesPromise} categoriesPromise={categoriesPromise} />
         <FormSubmit value={"Crear evento"} color="rosa" />
       </Form>
     </FormProvider>

@@ -7,3 +7,13 @@ export const formatCreatedDate = (date: Date) => {
         locale: es
     })
 }
+
+export const formatEventDate = (date: string, time: string) => {
+    const [year, month, day] = date.split("-").map(Number)
+    const [hour, minutes, seconds = 0] = time.split(":").map(Number)
+
+    return formatDistanceToNow(new Date(year, month - 1, day, hour, minutes, seconds), {
+        addSuffix: true,
+        locale: es
+    })
+}
