@@ -2,12 +2,15 @@ import { FormError, FormLabel, FormSelect } from "@/src/shared/components/forms"
 import { Suspense, use } from "react";
 import { useFormContext } from "react-hook-form";
 import { EventInput } from "../schemas/eventSchema";
+import { communitiesPromiseType } from "../types/events.types";
 
-const response = fetch("/api/user/communities").then(res => res.json())
+type CommunityOptionsProps = {
+    communitiesPromise: Promise<communitiesPromiseType[]>
+}
 
-function CommunityOptions() {
+function CommunityOptions({communitiesPromise} : CommunityOptionsProps) {
     const { register, formState: { errors } } = useFormContext<EventInput>()
-    const communities = use<{id:string, name:string}[]>(response)
+    const communities = use(communitiesPromise)
 
   return (
     <>
@@ -29,11 +32,11 @@ function CommunityOptions() {
   )
 }
 
-export default function CommunityFormField() {
+export default function CommunityFormField({communitiesPromise}: CommunityOptionsProps) {
   return (
     <>
-        <Suspense fallback={"Cargando..."}>
-            <CommunityOptions/>
+        <Suspense fallback={<p className="text-sm text-gray-400">Cargando comunidades...</p>}>
+            <CommunityOptions communitiesPromise={communitiesPromise}/>
         </Suspense>
     </>
   )

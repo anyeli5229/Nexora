@@ -7,6 +7,8 @@ import { Metadata } from "next"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import CreateEvent from "@/src/features/events/components/CreateEvent"
+import { communityService } from "@/src/features/communities/services/CommunityService"
+import { categoryService } from "@/src/features/events/services/CategoryService"
 
 const title = "Crear evento"
 
@@ -33,6 +35,9 @@ async function CreateEventContent() {
 
     if (!session) redirect("/auth/login")
 
+    const communitiesPromise = communityService.getUserCommunitiesForAPI(session.user.id)
+    const categoriesPromise = categoryService.getAllCategories()
+
     return (
         <>
             <Heading className="text-center" color="rosa">{title}</Heading>
@@ -44,7 +49,10 @@ async function CreateEventContent() {
                 Volver a los eventos
             </Link>
 
-            <CreateEvent/>
+            <CreateEvent
+                communitiesPromise={communitiesPromise}
+                categoriesPromise={categoriesPromise}
+            />
         </>
     )
 }

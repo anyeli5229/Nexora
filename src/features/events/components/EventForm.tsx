@@ -4,22 +4,30 @@ import CategoryFormField from "./CategoryFormField";
 import dynamic from "next/dynamic";
 import { useFormContext } from "react-hook-form";
 import { EventInput } from "../schemas/eventSchema";
+import { categoriesPromiseType, communitiesPromiseType } from "../types/events.types";
+import FormDropzone from "@/src/shared/components/forms/FormDropzone";
 
 const DinamicLocationPicker = dynamic(() => import("./LocationPicker"), { ssr: false })
 
-export default function EventForm() {
+type EventFormProps = {
+    communitiesPromise: Promise<communitiesPromiseType[]>
+    categoriesPromise: Promise<categoriesPromiseType[]>
+}
+
+export default function EventForm({communitiesPromise, categoriesPromise} : EventFormProps) {
 
     const { register, watch, formState: { errors }, setValue } = useFormContext<EventInput>()
-    
+    const isVirual = watch("virtual")
+
     return (
         <div className="mx-auto w-full max-w-4xl space-y-8">
 
             <fieldset className="rounded-2xl border border-pink-400/15 bg-[#151522] p-5 transition-colors duration-300 hover:border-pink-400/30 sm:p-8">
-                <legend className="mb-5 bg-linear-to-r from-violet-400 via-fuchsia-400 to-pink-400 bg-clip-text px-2 text-2xl font-bold tracking-tight text-transparent sm:text-3xl">
+                <legend className=" bg-linear-to-r from-violet-400 via-fuchsia-400 to-pink-400 bg-clip-text px-2 text-2xl font-bold tracking-tight text-transparent sm:text-3xl">
                     Detalles del evento
                 </legend>
 
-                <div className="mt-3 space-y-6">
+                <div className=" space-y-6">
                     <div className="space-y-2">
                         <FormLabel htmlFor="title">Nombre del evento</FormLabel>
                         <FormInput
@@ -45,8 +53,11 @@ export default function EventForm() {
                         {errors.details && <FormError>{errors.details.message}</FormError>}
                     </div>
 
-                    <CategoryFormField />
-                    <CommunityFormField />
+                    <FormLabel>Imagen del evento</FormLabel>
+                    <FormDropzone color="rosa"/>
+
+                    <CategoryFormField categoriesPromise={categoriesPromise}/>
+                    <CommunityFormField communitiesPromise={communitiesPromise}/>
 
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         <div className="space-y-2">
@@ -98,29 +109,44 @@ export default function EventForm() {
                             id="virtual"
                             name="virtual"
                             aria-label="¿El evento es virtual?"
+                            checked={isVirual}
+                            onChange={(event) => {
+                                setValue("virtual", event.target.checked)
+                            }}
                         />
                     </div>
                 </div>
             </fieldset>
 
-            <fieldset className="rounded-2xl border border-pink-400/15 bg-[#151522] p-5 transition-colors duration-300 hover:border-pink-400/30 sm:p-8">
-                <legend className="bg-linear-to-r from-violet-400 via-fuchsia-400 to-pink-400 bg-clip-text px-2 text-2xl font-bold tracking-tight text-transparent sm:text-3xl">
-                    Ubicación
-                </legend>
+            {!isVirual && (
+                <fieldset className="rounded-2xl border border-pink-400/15 bg-[#151522] p-5 transition-colors duration-300 hover:border-pink-400/30 sm:p-8">
+                    <legend className="bg-linear-to-r from-violet-400 via-fuchsia-400 to-pink-400 bg-clip-text px-2 text-2xl font-bold tracking-tight text-transparent sm:text-3xl">
+                        Ubicación
+                    </legend>
 
-                <div className="space-y-2">
-                    <FormLabel htmlFor="place_name">Nombre del lugar</FormLabel>
-                    <FormInput
-                        id="place_name"
-                        type="text"
-                        placeholder="Ej. Centro de convenciones"
-                        color="rosa"
-                        className="mb-7"
-                    />
-                    <DinamicLocationPicker />
-                </div>
+                    <div className="space-y-2">
+                        <FormLabel htmlFor="place_name">Nombre del lugar</FormLabel>
+                        <FormInput
+                            id="place_name"
+                            type="text"
+                            placeholder="Ej. Centro de convenciones"
+                            color="rosa"
+                            className="mb-7"
+                            {...register("location.placeName")}
+                        />
 
-            </fieldset>
+                        {"location" in errors && errors.location?.placeName && (
+                            <FormError>{errors.location?.placeName.message}</FormError>
+                        )}
+
+
+                        <FormLabel htmlFor="adress">Ubicación del evento</FormLabel>
+                        <DinamicLocationPicker />
+                        
+                    </div>
+
+                </fieldset>
+            )}
 
         </div>
     )

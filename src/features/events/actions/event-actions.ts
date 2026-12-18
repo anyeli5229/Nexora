@@ -1,0 +1,26 @@
+"use server"
+
+import { requireAuth } from "@/src/lib/auth-server";
+import { EventInput, EventSchema } from "../schemas/eventSchema";
+import { eventService } from "../services/EventService";
+
+export async function createEventAction(input: EventInput) {
+    const { session } = await requireAuth()
+    if (!session) return {
+        error: "Hubo un error",
+        success: ""
+    }
+
+    const data = EventSchema.safeParse(input)
+    if (!data.success) return {
+        error: "Hubo un error",
+        success: ""
+    }
+
+    await eventService.createEvent(data.data, session.user)
+
+    return {
+        error: "",
+        success: "Evento creado correctamente!"
+    }
+}

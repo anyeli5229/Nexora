@@ -1,3 +1,25 @@
-import { category } from "@/src/db/schemas";
+import { category, event, eventLocations } from "@/src/db/schemas";
 
 export type SelectCategory = typeof category.$inferSelect
+
+export type InsertBasicEvent = typeof event.$inferInsert
+export type SelectBasicEvent = typeof event.$inferSelect
+
+export type InsertEventLocation = typeof eventLocations.$inferInsert
+export type SelectEventLocation = typeof eventLocations.$inferSelect
+
+export type InsertEvent = InsertBasicEvent & {
+    location?: Omit<InsertEventLocation, "eventId" | "id">
+}
+
+export type communitiesPromiseType = {
+    id: string
+    name: string
+}
+
+export type categoriesPromiseType = {
+    id: string
+    slug: string
+    name: string
+    image: string
+}

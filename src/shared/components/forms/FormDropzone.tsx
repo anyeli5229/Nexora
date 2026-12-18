@@ -1,11 +1,12 @@
 import { twMerge } from "tailwind-merge";
 import { UploadDropZone } from "../../utils/uploadthing";
-import { OurFileRouter } from "@/app/api/uploadthing/core";
 import { useState } from "react";
 import Image from "next/image";
 import { useFormContext } from "react-hook-form";
 import { CommunityInput } from "@/src/features/communities/schemas/communitySchema";
-import FormError from "./FormError";
+import { FormError } from "./FormError";
+import { EventInput } from "@/src/features/events/schemas/eventSchema";
+
 
 type FormDropzoneProps = {
     color?: "azul" | "rosa" | "verde" | "violeta"
@@ -13,7 +14,7 @@ type FormDropzoneProps = {
 
 export default function FormDropzone({ color = "azul" }: FormDropzoneProps) {
 
-    const { formState: { errors }, setValue, clearErrors, getValues } = useFormContext<CommunityInput>()
+    const { formState: { errors }, setValue, clearErrors, getValues } = useFormContext<CommunityInput | EventInput>()
     const [uploadedImage, setUploadedImage] = useState<string | null>(null)
     const currentImage = getValues("image") ? getValues("image") : null
 

@@ -1,5 +1,4 @@
-import { FormError, FormInput, FormLabel } from "@/src/shared/components/forms";
-import FormTextArea from "@/src/shared/components/forms/FormTextArea";
+import { FormError, FormInput, FormLabel, FormTextArea } from "@/src/shared/components/forms";
 import { useFormContext } from "react-hook-form";
 import { CommunityInput } from "../schemas/communitySchema";
 import FormDropzone from "@/src/shared/components/forms/FormDropzone";

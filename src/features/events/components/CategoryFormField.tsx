@@ -1,14 +1,16 @@
 import { FormError, FormLabel, FormSelect } from "@/src/shared/components/forms";
 import { Suspense, use } from "react";
-import { SelectCategory } from "../types/events.types";
+import { categoriesPromiseType } from "../types/events.types";
 import { EventInput } from "../schemas/eventSchema";
 import { useFormContext } from "react-hook-form";
 
-const response = fetch("/api/categories").then(res => res.json())
+type CommunityOptionsProps = {
+    categoriesPromise: Promise<categoriesPromiseType[]>
+}
 
-function CategoriesOptions() {
+function CategoriesOptions({categoriesPromise}: CommunityOptionsProps) {
     const { register, formState: { errors } } = useFormContext<EventInput>()
-    const categories = use<SelectCategory[]>(response)
+    const categories = use(categoriesPromise)
 
   return (
     <>
@@ -30,11 +32,11 @@ function CategoriesOptions() {
   )
 }
 
-export default function CategoryFormField() {
+export default function CategoryFormField({categoriesPromise} : CommunityOptionsProps) {
   return (
     <>
         <Suspense fallback={"Cargando..."}>
-            <CategoriesOptions/>
+            <CategoriesOptions categoriesPromise={categoriesPromise}/>
         </Suspense>
     </>
   )
