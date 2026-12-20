@@ -15,6 +15,57 @@ const INITIAL_COORDINATES: [number, number] = [
     -102.6211667,
 ]
 
+type LocationPickerColor = "rosa" | "azul" | "verde" | "violeta"
+
+type LocationPickerProps = {
+    color?: LocationPickerColor
+}
+
+const colorStyles: Record<
+    LocationPickerColor,
+    {
+        border: string
+        panel: string
+        icon: string
+        markerStart: string
+        markerEnd: string
+        markerStroke: string
+    }
+> = {
+    rosa: {
+        border: "hover:border-pink-400/30",
+        panel: "border-pink-400/15 bg-linear-to-r from-violet-500/5 to-pink-500/5",
+        icon: "text-pink-400",
+        markerStart: "#8B5CF6",
+        markerEnd: "#EC4899",
+        markerStroke: "#F9A8D4",
+    },
+    azul: {
+        border: "hover:border-blue-400/30",
+        panel: "border-blue-400/15 bg-linear-to-r from-cyan-500/5 to-blue-500/5",
+        icon: "text-blue-400",
+        markerStart: "#06B6D4",
+        markerEnd: "#3B82F6",
+        markerStroke: "#93C5FD",
+    },
+    verde: {
+        border: "hover:border-emerald-400/30",
+        panel: "border-emerald-400/15 bg-linear-to-r from-teal-500/5 to-emerald-500/5",
+        icon: "text-emerald-400",
+        markerStart: "#34D399",
+        markerEnd: "#10B981",
+        markerStroke: "#6EE7B7",
+    },
+    violeta: {
+        border: "hover:border-violet-400/30",
+        panel: "border-violet-400/15 bg-linear-to-r from-violet-500/5 to-purple-500/5",
+        icon: "text-violet-400",
+        markerStart: "#A78BFA",
+        markerEnd: "#7C3AED",
+        markerStroke: "#C4B5FD",
+    },
+}
+
 function applyNexoraMapTheme(map: maplibregl.Map) {
     const layers = map.getStyle().layers
 
@@ -82,21 +133,18 @@ function applyNexoraMapTheme(map: maplibregl.Map) {
     }
 }
 
-export default function LocationPicker() {
+export default function LocationPicker({ color = "azul" }: LocationPickerProps) {
     const { register, getValues, setValue, formState: { errors } } = useFormContext<EventInput>()
 
+    const styles = colorStyles[color]
+
     const mapContainer = useRef<HTMLDivElement>(null)
-    const mapRef = useRef<maplibregl.Map | null>(null)
     const markerRef = useRef<maplibregl.Marker | null>(null)
 
     const initialCoordinates = useRef<[number, number]>([
         getValues("location.lat") ?? INITIAL_COORDINATES[0],
         getValues("location.lng") ?? INITIAL_COORDINATES[1],
     ])
-
-    const [coordinates, setCoordinates] = useState<[number, number]>(
-        initialCoordinates.current
-    )
 
     const [address, setAddress] = useState(
         getValues("location.address") || ""
@@ -128,7 +176,6 @@ export default function LocationPicker() {
 
                 const selectedAddress =
                     location.LongLabel ?? "Dirección no encontrada"
-
 
                 setAddress(selectedAddress)
 
@@ -188,8 +235,6 @@ export default function LocationPicker() {
             zoom: ZOOM
         })
 
-        mapRef.current = map
-
         map.addControl(
             new maplibregl.NavigationControl(),
             "top-right"
@@ -200,20 +245,21 @@ export default function LocationPicker() {
 
             const markerElement = document.createElement("div")
             markerElement.className = "nexora-map-marker"
+
             markerElement.innerHTML = `
                 <svg width="42" height="50" viewBox="0 0 42 50"
                     xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <linearGradient id="markerGradient"
                             x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#8B5CF6"/>
-                            <stop offset="100%" stop-color="#EC4899"/>
+                            <stop offset="0%" stop-color="${styles.markerStart}"/>
+                            <stop offset="100%" stop-color="${styles.markerEnd}"/>
                         </linearGradient>
                     </defs>
                     <path
                         d="M21 1C9.4 1 1 9.7 1 20.5C1 33 21 49 21 49C21 49 41 33 41 20.5C41 9.7 32.6 1 21 1Z"
                         fill="url(#markerGradient)"
-                        stroke="#F9A8D4"
+                        stroke="${styles.markerStroke}"
                         stroke-width="1.5"
                     />
                     <circle cx="21" cy="20" r="7" fill="#FFFFFF"/>
@@ -241,7 +287,6 @@ export default function LocationPicker() {
                     lngLat.lng,
                 ]
 
-                setCoordinates(newCoordinates)
                 reverseGeocoding(newCoordinates)
             })
 
@@ -257,16 +302,21 @@ export default function LocationPicker() {
             markerRef.current = null
 
             map.remove()
-            mapRef.current = null
         }
-    }, [reverseGeocoding])
+    }, [reverseGeocoding, styles])
 
     return (
         <section className="mt-5 space-y-4">
 
             {/* Mapa */}
-            <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#101522] transition-colors duration-300 hover:border-violet-400/30">
-
+            <div
+                className={`
+                    group relative overflow-hidden rounded-2xl
+                    border border-white/10 bg-[#101522]
+                    transition-colors duration-300
+                    ${styles.border}
+                `}
+            >
                 <div
                     ref={mapContainer}
                     className="nexora-map h-80 w-full sm:h-96"
@@ -274,23 +324,32 @@ export default function LocationPicker() {
 
                 {/* Instrucción */}
                 <div className="pointer-events-none absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-[#09090F]/90 px-4 py-2 text-xs font-medium text-gray-200 shadow-lg backdrop-blur-md">
-                    <ArrowsPointingOutIcon className="size-4 text-pink-400" />
+                    <ArrowsPointingOutIcon
+                        className={`size-4 ${styles.icon}`}
+                    />
                     Arrastra el marcador para cambiar la ubicación
                 </div>
             </div>
 
-            <div className="rounded-2xl border border-pink-400/15 bg-linear-to-r from-violet-500/5 to-pink-500/5 p-4 sm:p-5">
-
+            {/* Dirección seleccionada */}
+            <div
+                className={`
+                    rounded-2xl border p-4 sm:p-5
+                    ${styles.panel}
+                `}
+            >
                 <div className="mb-3 flex items-center gap-2">
-                    <MapPinIcon className="size-5 text-pink-400" />
+                    <MapPinIcon
+                        className={`size-5 ${styles.icon}`}
+                    />
 
-                    <FormLabel color="rosa" htmlFor="address">
+                    <FormLabel color={color} htmlFor="address">
                         Dirección seleccionada
                     </FormLabel>
                 </div>
 
                 <FormInput
-                    color="rosa"
+                    color={color}
                     id="address"
                     type="text"
                     placeholder={
@@ -304,9 +363,10 @@ export default function LocationPicker() {
                     {...register("location.address")}
                 />
 
-
                 {"location" in errors && errors.location?.address && (
-                    <FormError>{errors.location?.address.message}</FormError>
+                    <FormError>
+                        {errors.location?.address.message}
+                    </FormError>
                 )}
 
                 <p className="mt-2 text-xs text-gray-500">
@@ -314,7 +374,6 @@ export default function LocationPicker() {
                         ? "Estamos identificando la dirección..."
                         : "Puedes modificar la ubicación arrastrando el marcador."}
                 </p>
-
             </div>
         </section>
     )

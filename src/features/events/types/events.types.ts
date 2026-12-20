@@ -13,7 +13,7 @@ export type InsertEvent = InsertBasicEvent & {
 }
 
 export type SelectEvent = SelectBasicEvent & {
-    location?: SelectEventLocation
+    location?: SelectEventLocation | null
 }
 
 export type communitiesPromiseType = {

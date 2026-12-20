@@ -58,7 +58,7 @@ export default function CreateEvent({ communitiesPromise, categoriesPromise }: C
   return (
     <FormProvider {...methods}>
       <Form onSubmit={methods.handleSubmit(onSubmit)} noValidate>
-        <EventForm communitiesPromise={communitiesPromise} categoriesPromise={categoriesPromise} />
+        <EventForm communitiesPromise={communitiesPromise} categoriesPromise={categoriesPromise} color="rosa" />
         <FormSubmit value={"Crear evento"} color="rosa" />
       </Form>
     </FormProvider>

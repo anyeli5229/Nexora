@@ -35,5 +35,12 @@ export const relations = defineRelations(schema, (r) => ({
       to: r.users.id,
       optional: false   
     })
+  },
+  event: {
+    location: r.one.eventLocations({
+      from: r.event.id,
+      to: r.eventLocations.eventId,
+      optional: false
+    })
   }
 }));

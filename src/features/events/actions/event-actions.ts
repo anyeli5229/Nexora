@@ -23,3 +23,19 @@ export async function createEventAction(input: EventOutput) {
         success: "Evento creado correctamente!"
     }
 }
+
+export async function editEventAction(input: EventOutput, eventId: string) {
+    const { session } = await requireAuth()
+    if (!session) return {
+        error: "Hubo un error",
+        success: ""
+    }
+
+    const data = EventSchema.safeParse(input)
+    if (!data.success) return {
+        error: "Hubo un error",
+        success: ""
+    }
+
+    await eventService.updateEvent(eventId, data.data, session.user)
+}
