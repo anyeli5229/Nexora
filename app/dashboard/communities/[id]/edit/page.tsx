@@ -32,7 +32,7 @@ export default function EditCommunityPage(props: PageProps<"/dashboard/communiti
         >
             <EditCommunityContent params={props.params} />
         </Suspense>
-    );
+    )
 }
 
 async function EditCommunityContent({ params }: { params: Promise<{ id: string }> }) {
