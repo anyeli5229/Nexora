@@ -9,6 +9,7 @@ import { Suspense, use, useEffect, useState } from "react"
 
 type NotificationsPanelProps = {
     notificationsPromise: Promise<number>
+    userId: string | null
 }
 
 function NotificationCount({ notificationsPromise }: NotificationsPanelProps) {
@@ -52,7 +53,7 @@ function NotificationCount({ notificationsPromise }: NotificationsPanelProps) {
     )
 }
 
-export default function NotificationsPanel({ notificationsPromise }: NotificationsPanelProps) {
+export default function NotificationsPanel({ notificationsPromise, userId }: NotificationsPanelProps) {
     return (
         <Suspense
             fallback={
@@ -61,7 +62,7 @@ export default function NotificationsPanel({ notificationsPromise }: Notificatio
                 </div>
             }
         >
-            <NotificationCount notificationsPromise={notificationsPromise} />
+            <NotificationCount notificationsPromise={notificationsPromise} userId={userId}/>
         </Suspense>
     )
 }
