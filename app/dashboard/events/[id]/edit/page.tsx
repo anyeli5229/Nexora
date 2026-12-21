@@ -43,7 +43,7 @@ async function EditEventContent({ params }: { params: Promise<{ id: string }> })
     const { session } = await requireAuth()
     if (!session) redirect("/auth/login")
 
-    const event = await eventService.getEventWithDetails(id, session.user)
+    const event = await eventService.getEventWithPermissions(id, session.user)
     if(!event.permissions.canEdit) redirect("/dasboard/events")
 
     const communitiesPromise = communityService.getUserCommunitiesForAPI(session.user.id)

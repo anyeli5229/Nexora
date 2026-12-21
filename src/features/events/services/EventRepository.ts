@@ -1,21 +1,22 @@
 import { db } from "@/src/db"
-import { InsertEvent, InsertEventLocation, SelectEvent } from "../types/events.types"
+import { FullEvent, InsertEvent, InsertEventLocation, SelectEvent } from "../types/events.types"
 import { event, eventLocations } from "@/src/db/schemas"
 import { format } from "date-fns"
 import { eq } from "drizzle-orm"
 
 export interface IEventRepository {
-    insert(data:InsertEvent): Promise<void>
-    insertLocation(data:InsertEventLocation): Promise<void>
-    getUpcomingByUser(userId:string): Promise<SelectEvent[]>
-    getById(id: string) : Promise<SelectEvent | undefined>
-    update(data:InsertEvent, eventId: string): Promise<void>
+    insert(data: InsertEvent): Promise<void>
+    insertLocation(data: InsertEventLocation): Promise<void>
+    getUpcomingByUser(userId: string): Promise<SelectEvent[]>
+    getById(id: string): Promise<SelectEvent | null>
+    getFullById(id: string): Promise<FullEvent | null>
+    update(data: InsertEvent, eventId: string): Promise<void>
 }
 
 class EventRepository implements IEventRepository {
     async insert(data: InsertEvent): Promise<void> {
         const [insert] = await db.insert(event).values(data).returning()
-        if(!insert.virtual && data.location) {
+        if (!insert.virtual && data.location) {
             await this.insertLocation({
                 eventId: insert.id,
                 ...data.location
@@ -32,8 +33,8 @@ class EventRepository implements IEventRepository {
         return await db.query.event.findMany({
             where: {
                 AND: [
-                    {createdBy: {eq: userId}},
-                    {date: {gte: today}}
+                    { createdBy: { eq: userId } },
+                    { date: { gte: today } }
                 ]
             },
             orderBy: {
@@ -42,13 +43,31 @@ class EventRepository implements IEventRepository {
         })
     }
 
-    async getById(id: string): Promise<SelectEvent | undefined> {
-        return await db.query.event.findFirst({
+    async getById(id: string): Promise<SelectEvent | null> {
+        const result =  await db.query.event.findFirst({
             where: { id },
             with: {
                 location: true
             }
         })
+
+        return result ?? null
+    }
+
+    async getFullById(id: string): Promise<FullEvent | null> {
+        const result = await db.query.event.findFirst({
+            where: {
+                id
+            },
+            with: {
+                location: true,
+                category: true,
+                community: true,
+                admin: true
+            }
+        })
+
+        return result ?? null
     }
 
     async update(data: InsertEvent, eventId: string): Promise<void> {
@@ -56,7 +75,7 @@ class EventRepository implements IEventRepository {
 
         //Se verifica si el evento es presencial desde la base de datos
 
-        if(!updatedEvent.virtual && data.location) {
+        if (!updatedEvent.virtual && data.location) {
 
             const locationExist = await db.query.eventLocations.findFirst({
                 where: {
@@ -64,10 +83,10 @@ class EventRepository implements IEventRepository {
                 }
             })
 
-            if(locationExist) {
+            if (locationExist) {
                 await db.update(eventLocations).set(data.location).where(eq(eventLocations.id, updatedEvent.id))
             } else {//de virtual a presencial
-                await this.insertLocation({eventId: updatedEvent.id, ...data.location})
+                await this.insertLocation({ eventId: updatedEvent.id, ...data.location })
             }
 
         }

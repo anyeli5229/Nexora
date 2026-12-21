@@ -40,7 +40,21 @@ export const relations = defineRelations(schema, (r) => ({
     location: r.one.eventLocations({
       from: r.event.id,
       to: r.eventLocations.eventId,
+    }),
+    category: r.one.category({
+      from: r.event.categoryId,
+      to: r.category.id,
+      optional: false
+    }),
+    community: r.one.community({
+      from: r.event.communityId,
+      to: r.community.id,
+      optional: false
+    }),
+    admin: r.one.users({
+      from: r.event.createdBy,
+      to: r.users.id,
       optional: false
     })
-  }
+  },
 }));

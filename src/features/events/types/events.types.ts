@@ -1,4 +1,6 @@
 import { category, event, eventLocations } from "@/src/db/schemas";
+import { SelectCommunity } from "../../communities/types/community.types";
+import { User } from "better-auth";
 
 export type SelectCategory = typeof category.$inferSelect
 
@@ -14,6 +16,13 @@ export type InsertEvent = InsertBasicEvent & {
 
 export type SelectEvent = SelectBasicEvent & {
     location?: SelectEventLocation | null
+}
+
+export type FullEvent = SelectBasicEvent & {
+    location?: SelectEventLocation | null
+    category: SelectCategory
+    community: SelectCommunity
+    admin: User
 }
 
 export type communitiesPromiseType = {

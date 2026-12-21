@@ -48,7 +48,21 @@ class EventService {
         return event
     }
 
-    async getEventWithDetails(eventId: string, user: User) {
+    async getEventWithDetails(eventId: string, user?: User) {
+        const event = await this.eventRepository.getFullById(eventId)
+        if (!event) throw new Error("Evento no encontrado")
+        return {
+            data: event,
+            context: {
+
+            }, 
+            permissions: {
+                
+            }
+        }
+    }
+
+    async getEventWithPermissions(eventId: string, user: User) {
         const event = await this.getEventById(eventId)
         return {
             data: event,
@@ -68,13 +82,13 @@ class EventService {
         if (!community || !CommunityPolicy.isAdmin(user, community)) {
             throw new Error("No tienes permisos para realizar esta acción")
         }
-        
-        const event = await this.getEventWithDetails(eventId, user)
-        if(!event.permissions.canEdit) {
+
+        const event = await this.getEventWithPermissions(eventId, user)
+        if (!event.permissions.canEdit) {
             throw new Error("No tienes permisos para realizar esta acción")
         }
 
-        await this.eventRepository.update({...data, createdBy: user.id}, event.data.id)
+        await this.eventRepository.update({ ...data, createdBy: user.id }, event.data.id)
     }
 }
 
