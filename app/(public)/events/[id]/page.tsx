@@ -327,7 +327,7 @@ async function EventsPageContent({ params }: { params: Promise<{ id: string }> }
                                         alt={admin.name}
                                         width={56}
                                         height={56}
-                                        className="size-14 rounded-full object-cover"
+                                        className="size-16 rounded-full object-cover"
                                     />
                                 ) : (
                                     <div className="flex size-14 items-center justify-center rounded-full bg-emerald-500/10 text-xl font-semibold text-emerald-400">
