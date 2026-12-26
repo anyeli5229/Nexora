@@ -36,3 +36,8 @@ export type categoriesPromiseType = {
     name: string
     image: string
 }
+
+export type EventPermissions = {
+    canConfirm: boolean
+    canCancel: boolean
+}

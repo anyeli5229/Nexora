@@ -1,4 +1,3 @@
-
 import { eventService } from "@/src/features/events/services/EventService"
 import { requireAuth } from "@/src/lib/auth-server"
 import Heading from "@/src/shared/components/typography/Heading"
@@ -8,16 +7,11 @@ import Image from "next/image"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { Suspense } from "react"
-import {
-    CalendarDaysIcon,
-    ClockIcon,
-    MapPinIcon,
-    UsersIcon,
-    VideoCameraIcon,
-    BuildingOffice2Icon
-} from "@heroicons/react/24/outline"
+import { CalendarDaysIcon, ClockIcon, MapPinIcon, UsersIcon, VideoCameraIcon, BuildingOffice2Icon } from "@heroicons/react/24/outline"
 import EventLocationMap from "@/src/features/events/components/EventLocationMap"
 import { displayDate } from "@/src/shared/utils/date"
+import AttendeesToggleBotton from "@/src/features/events/components/AttendeesToggleBotton"
+import { pluralize } from "@/src/shared/utils/string"
 
 export async function generateMetadata(props: PageProps<"/events/[id]">) {
     const { id } = await props.params
@@ -61,6 +55,7 @@ async function EventsPageContent({ params }: { params: Promise<{ id: string }> }
     if (!session) redirect("/auth/login")
 
     const event = await eventService.getEventWithDetails(id, session.user)
+    if(event.context.isPastEvent) throw new Error("El evento ya no se encuentra disponible")
     const data = event.data
 
     const { virtual: isVirtual, location, admin } = event.data
@@ -68,9 +63,8 @@ async function EventsPageContent({ params }: { params: Promise<{ id: string }> }
     return (
         <main className="min-h-screen bg-[#09090F] text-white">
 
-            {/* Encabezado */}
             <div className="border-b border-white/0.06 bg-[#0D0D16]">
-                <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+                <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-5  sm:flex-row sm:items-center sm:justify-between lg:px-8">
 
                     <div className="flex flex-wrap items-center gap-2 text-sm">
                         <span className="text-gray-500">Categoría</span>
@@ -97,18 +91,30 @@ async function EventsPageContent({ params }: { params: Promise<{ id: string }> }
                 </div>
             </div>
 
+
             {/* Contenido */}
             <div className="mx-auto max-w-7xl px-5 py-10 lg:px-8 lg:py-14">
                 <header className="mb-10">
-                    <div className="mb-5 flex flex-wrap items-center gap-3">
+                    <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
 
-                        <span className={` rounded-full border px-3 py-1.5 text-xs font-semibold border-cyan-500/20 bg-cyan-500/10 text-cyan-400`}>
-                            {isVirtual ? "Evento virtual" : "Evento presencial"}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-4">
+                            <span className={` rounded-full border px-3 py-1.5 text-xs font-semibold border-cyan-500/20 bg-cyan-500/10 text-cyan-400`}>
+                                {isVirtual ? "Evento virtual" : "Evento presencial"}
+                            </span>
 
-                        <span className="text-sm text-gray-500">
-                            Evento de {data.community.name}
-                        </span>
+                            <span className="text-sm text-gray-500">
+                                Evento de {data.community.name}
+                            </span>
+                        </div>
+
+                        {event.permissions && !event.context.isAdmin && (
+                            <div className="flex flex-wrap items-center gap-3">
+                                <AttendeesToggleBotton
+                                    eventId={event.data.id}
+                                    permissions={event.permissions}
+                                />
+                            </div>
+                        )}
 
                     </div>
 
@@ -166,7 +172,6 @@ async function EventsPageContent({ params }: { params: Promise<{ id: string }> }
                             />
                         )}
 
-                        {/* Comunidad organizadora */}
                         <Link
                             href={`/communities/${data.communityId}`}
                             className="group flex items-center justify-between gap-4 rounded-3xl border border-white/[0.07] bg-[#11111B] p-6 transition-all duration-300 hover:border-emerald-500/30 hover:bg-[#151522] sm:p-8"
@@ -192,7 +197,7 @@ async function EventsPageContent({ params }: { params: Promise<{ id: string }> }
 
                     </section>
 
-                    {/* Panel lateral */}
+
                     <aside className="lg:sticky lg:top-8">
 
                         <div className="overflow-hidden rounded-3xl border border-white/8 bg-[#11111B]">
@@ -292,11 +297,11 @@ async function EventsPageContent({ params }: { params: Promise<{ id: string }> }
 
                                     <div>
                                         <p className="text-xs text-gray-500">
-                                            Cupo disponible
+                                            Cupo
                                         </p>
 
                                         <p className="mt-1 text-sm font-medium text-gray-200">
-                                            {data.availableSeats} lugares
+                                            {data.availableSeats} {pluralize("persona", data.availableSeats)}
                                         </p>
                                     </div>
                                 </div>

@@ -17,4 +17,10 @@ export class EventPolicy {
   static canDelete(user: User, event: SelectEvent) : boolean {
     return this.isAdmin(user, event)
   }
+
+  static isPastEvent(event: SelectEvent) : boolean {
+    const now = new Date()
+    const eventDateTime = new Date(`&{event.date}T${event.time}`)
+    return eventDateTime < now
+  }
 }

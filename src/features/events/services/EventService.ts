@@ -28,9 +28,12 @@ class EventService {
     async getUpcomingEventByUser(user: User) {
         const upComingEvents = await this.eventRepository.getUpcomingByUser(user.id)
         const enriched = await Promise.all(upComingEvents.map(async (event) => {
+
+            const attendenceCount = await this.eventAttendeesRepository.getAttendeesCount(event.id)
+
             return {
                 data: event,
-                attendenceCount: 0,
+                attendenceCount,
                 context: {
                     isAdmin: EventPolicy.isAdmin(user, event)
                 },
@@ -60,7 +63,8 @@ class EventService {
         return {
             data: event,
             context: {
-
+                isAdmin: EventPolicy.isAdmin(user, event),
+                isPastEvent: EventPolicy.isPastEvent(event)
             }, 
             permissions: {
                 canConfirm: EventAttendeePolicy.canConfirm(user, event, isAttending),
