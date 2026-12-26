@@ -1,4 +1,4 @@
-import { pgTable, uuid, varchar, text, boolean, time, date, integer, doublePrecision } from "drizzle-orm/pg-core";
+import { pgTable, uuid, varchar, text, boolean, time, date, integer, doublePrecision, timestamp } from "drizzle-orm/pg-core";
 import { community } from "./community";
 import { users } from "./auth";
 
@@ -27,4 +27,10 @@ export const eventLocations = pgTable('event_locations', {
   country: varchar('country', {length: 100} ).notNull(),
   lat: doublePrecision("latitude").notNull(),   
   lng: doublePrecision("longitude").notNull(),
+})
+
+export const eventAttendees = pgTable("event_attendees", {
+  eventId: uuid("event_id").notNull().references(() => event.id, { onDelete: "cascade"}),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade"}),
+  createdAt: timestamp("created_at").defaultNow().notNull()
 })

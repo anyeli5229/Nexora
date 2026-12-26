@@ -5,11 +5,15 @@ import { EventOutput } from "../schemas/eventSchema";
 import { CommunityPolicy } from "../../communities/policies/CommunityPolicy";
 import { EventPolicy } from "../policies/EventPolicy";
 import { notFound } from "next/navigation";
+import { eventAttendeesRepository, IEventAttendeesRepository } from "./EventAttendeesRepository";
+import { Event } from "maplibre-gl";
+import { EventAttendeePolicy } from "../policies/EventAttendeePolicy";
 
 class EventService {
     constructor(
         private eventRepository: IEventRepository,
-        private communityRepository: ICommunityRepository
+        private communityRepository: ICommunityRepository,
+        private eventAttendeesRepository : IEventAttendeesRepository
     ) { }
 
     async createEvent(data: EventOutput, user: User) {
@@ -51,13 +55,16 @@ class EventService {
     async getEventWithDetails(eventId: string, user?: User) {
         const event = await this.eventRepository.getFullById(eventId)
         if (!event) throw new Error("Evento no encontrado")
+        if (!user) throw new Error("usuario no encontrado")
+        const isAttending = await this.eventAttendeesRepository.isUserAtending(user?.id, event.id)
         return {
             data: event,
             context: {
 
             }, 
             permissions: {
-                
+                canConfirm: EventAttendeePolicy.canConfirm(user, event, isAttending),
+                canCancel: EventAttendeePolicy.canCancel(user, event, isAttending)
             }
         }
     }
@@ -92,4 +99,4 @@ class EventService {
     }
 }
 
-export const eventService = new EventService(eventRepository, communityRepository)
+export const eventService = new EventService(eventRepository, communityRepository, eventAttendeesRepository)
