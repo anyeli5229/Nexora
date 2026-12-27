@@ -19,12 +19,14 @@ export default function AttendeesToggleBotton({ eventId, permissions }: Attendee
 
     const handleClick = async () => {
         const response = await toggleAttendanceAction(eventId)
-        if (response?.success) {
-            toast.success(response.message)
-            setCanConfirm(response.newPermissions.canConfirm)
-            setCanCancel(response.newPermissions.canCancel)
+        if (!response?.success) {
+            toast.error(response?.message ?? "No se pudo actualizar tu asistencia")
+            return
         }
 
+        toast.success(response.message)
+        setCanConfirm(response.newPermissions.canConfirm)
+        setCanCancel(response.newPermissions.canCancel)
     }
     return (
         <div>

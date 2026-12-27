@@ -1,4 +1,4 @@
-import { category, event, eventLocations } from "@/src/db/schemas";
+import { category, event, eventAttendees, eventLocations } from "@/src/db/schemas";
 import { SelectCommunity } from "../../communities/types/community.types";
 import { User } from "better-auth";
 
@@ -40,4 +40,14 @@ export type categoriesPromiseType = {
 export type EventPermissions = {
     canConfirm: boolean
     canCancel: boolean
+}
+
+export type SelectEventAttendee = typeof eventAttendees.$inferSelect
+export type SelectEventAttendeeWithUser =  SelectEventAttendee & {
+    user: {
+        id: User["id"],
+        name: User["name"],
+        email: User["email"],
+        image: User["image"]
+    }
 }

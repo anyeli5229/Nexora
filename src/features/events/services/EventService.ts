@@ -13,7 +13,7 @@ class EventService {
     constructor(
         private eventRepository: IEventRepository,
         private communityRepository: ICommunityRepository,
-        private eventAttendeesRepository : IEventAttendeesRepository
+        private eventAttendeesRepository: IEventAttendeesRepository
     ) { }
 
     async createEvent(data: EventOutput, user: User) {
@@ -58,14 +58,26 @@ class EventService {
     async getEventWithDetails(eventId: string, user?: User) {
         const event = await this.eventRepository.getFullById(eventId)
         if (!event) throw new Error("Evento no encontrado")
-        if (!user) throw new Error("usuario no encontrado")
+        
+        const isPastEvent = EventPolicy.isPastEvent(event)
+
+        if (!user) {
+            return {
+                data: event,
+                context: {
+                    isAdmin: false,
+                    isPastEvent
+                },
+                permissions: null
+            }
+        }
         const isAttending = await this.eventAttendeesRepository.isUserAtending(user?.id, event.id)
         return {
             data: event,
             context: {
                 isAdmin: EventPolicy.isAdmin(user, event),
-                isPastEvent: EventPolicy.isPastEvent(event)
-            }, 
+                isPastEvent
+            },
             permissions: {
                 canConfirm: EventAttendeePolicy.canConfirm(user, event, isAttending),
                 canCancel: EventAttendeePolicy.canCancel(user, event, isAttending)
@@ -100,6 +112,20 @@ class EventService {
         }
 
         await this.eventRepository.update({ ...data, createdBy: user.id }, event.data.id)
+    }
+
+    async getEventAttendees(eventId: string, user: User) {
+        const event = await this.getEventById(eventId)
+        if (!EventPolicy.canViewAttendes(user, event)) {
+            throw new Error("No autorizado")
+        }
+
+        const attendees = await this.eventAttendeesRepository.getAttendeesByEventId(event.id)
+
+        return {
+            event,
+            attendees
+        }
     }
 }
 

@@ -52,10 +52,9 @@ async function EventsPageContent({ params }: { params: Promise<{ id: string }> }
     const { id } = await params
 
     const { session } = await requireAuth()
-    if (!session) redirect("/auth/login")
 
-    const event = await eventService.getEventWithDetails(id, session.user)
-    if(event.context.isPastEvent) throw new Error("El evento ya no se encuentra disponible")
+    const event = await eventService.getEventWithDetails(id, session?.user)
+    if (event.context.isPastEvent) throw new Error("El evento ya no se encuentra disponible")
     const data = event.data
 
     const { virtual: isVirtual, location, admin } = event.data
@@ -107,14 +106,27 @@ async function EventsPageContent({ params }: { params: Promise<{ id: string }> }
                             </span>
                         </div>
 
-                        {event.permissions && !event.context.isAdmin && (
-                            <div className="flex flex-wrap items-center gap-3">
+                        <div className="flex flex-wrap items-center gap-3">
+                            {!session?.user && (
+                                <p className="text-muted">
+                                    Confirma tu asistencia
+                                    {" "}
+                                    <Link
+                                        href="/auth/create-account"
+                                        className="font-semibold text-cyan-400 hover:text-violet-400 transition-colors"
+                                    >
+                                        creando una cuenta
+                                    </Link>
+                                </p>
+                            )}
+
+                            {event.permissions && !event.context.isAdmin && (
                                 <AttendeesToggleBotton
                                     eventId={event.data.id}
                                     permissions={event.permissions}
                                 />
-                            </div>
-                        )}
+                            )}
+                        </div>
 
                     </div>
 

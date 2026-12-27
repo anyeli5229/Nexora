@@ -33,7 +33,7 @@ class NotificationsRepository implements INotificationsRepository {
             where: {
                 userId: { eq: userId },
             },
-            limit: 10,
+            limit: 3,
             orderBy: { createdAt: "desc" }
         })
         // return await db.query.notifications.findMany({
