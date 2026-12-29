@@ -7,11 +7,13 @@ import { notFound } from "next/navigation";
 import { checkPassword } from "@/src/shared/utils/auth";
 import { deleteUTFiles } from "@/src/lib/uploadthing-server";
 import { IMembershipRepository, membershipRepository } from "./MembershipRepository";
+import { eventRepository, IEventRepository } from "../../events/services/EventRepository";
 
 class CommunityService {
     constructor(
         private communityRepository: ICommunityRepository,
-        private membershipRepository : IMembershipRepository
+        private membershipRepository: IMembershipRepository,
+        private eventRepository: IEventRepository
     ) { }
 
     async createCommunity(data: CommunityInput, userId: string) {
@@ -25,7 +27,7 @@ class CommunityService {
 
     }
 
-    async getUserCommunitiesForAPI(userId:string) {
+    async getUserCommunitiesForAPI(userId: string) {
         const communities = await this.communityRepository.findByUser(userId)
         return communities.map(community => ({
             id: community.id,
@@ -130,6 +132,10 @@ class CommunityService {
             success: "Has eliminado correctamente tu comunidad!"
         }
     }
+
+    async getEventsByCommunityId(communityId: string) {
+        return await this.eventRepository.findUpcomingByCommunityID(communityId)
+    }
 }
 
-export const communityService = new CommunityService(communityRepository, membershipRepository)
+export const communityService = new CommunityService(communityRepository, membershipRepository, eventRepository)

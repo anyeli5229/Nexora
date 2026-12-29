@@ -1,10 +1,8 @@
-
 "use client"
 
 import { useEffect, useRef } from "react"
 import * as maplibregl from "maplibre-gl"
 import "maplibre-gl/dist/maplibre-gl.css"
-import { MapPinIcon } from "@heroicons/react/24/outline"
 
 type Props = {
     address: string
@@ -13,7 +11,6 @@ type Props = {
     placeName: string
 }
 
-// Conservamos el tema oscuro que ya utilizas en NEXORA.
 function applyNexoraMapTheme(map: maplibregl.Map) {
     const layers = map.getStyle().layers
 
@@ -137,14 +134,23 @@ export default function Location({
                 </svg>
             `
 
+            const popupContent = document.createElement("div")
+            const title = document.createElement("strong")
+            title.textContent = placeName
+
+            const addressText = document.createElement("div")
+            addressText.textContent = address
+
+            popupContent.append(title, addressText)
+
             new maplibregl.Marker({
                 element: markerElement,
                 anchor: "bottom"
             })
                 .setLngLat([lng, lat])
                 .setPopup(
-                    new maplibregl.Popup({ offset: 30 }).setHTML(
-                        `<strong>${placeName}</strong><br/>${address}`
+                    new maplibregl.Popup({ offset: 30 }).setDOMContent(
+                        popupContent
                     )
                 )
                 .addTo(map)
@@ -161,39 +167,9 @@ export default function Location({
     }, [lat, lng, address, placeName])
 
     return (
-        <section className="overflow-hidden rounded-3xl border border-white/[0.07] bg-[#11111B]">
-
-            <div className="border-b border-white/[0.07] p-6 sm:p-8">
-
-                <div className="mb-4 flex items-center gap-3">
-                    <div className="h-7 w-1 rounded-full bg-emerald-400" />
-
-                    <h2 className="text-xl font-semibold text-white">
-                        Ubicación del evento
-                    </h2>
-                </div>
-
-                <div className="flex items-start gap-3">
-                    <MapPinIcon className="mt-1 size-5 shrink-0 text-emerald-400" />
-
-                    <div>
-                        <h3 className="font-medium text-gray-200">
-                            {placeName}
-                        </h3>
-
-                        <p className="mt-1 text-sm leading-6 text-gray-400">
-                            {address}
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-
-            <div
-                ref={mapContainer}
-                className="nexora-map h-80 w-full sm:h-96"
-            />
-
-        </section>
+        <div
+            ref={mapContainer}
+            className="nexora-map h-80 w-full sm:h-96"
+        />
     )
 }

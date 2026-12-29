@@ -13,7 +13,7 @@ class EventService {
     constructor(
         private eventRepository: IEventRepository,
         private communityRepository: ICommunityRepository,
-        private eventAttendeesRepository: IEventAttendeesRepository
+        private eventAttendeesRepository: IEventAttendeesRepository,
     ) { }
 
     async createEvent(data: EventOutput, user: User) {

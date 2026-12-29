@@ -35,7 +35,7 @@ export default function AttendeesToggleBotton({ eventId, permissions }: Attendee
                 <button
                     onClick={handleClick}
                     type="button"
-                    className="group inline-flex items-center gap-2 rounded-xl border border-cyan-400/25 bg-cyan-500/10 px-4 py-2.5 text-sm font-semibold text-cyan-200 shadow-sm shadow-cyan-950/10 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-300/50 hover:bg-cyan-500/20 hover:text-white hover:shadow-lg hover:shadow-cyan-950/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#151522] active:translate-y-0"
+                    className="group inline-flex items-center  gap-2 rounded-xl border border-cyan-400/25 bg-cyan-500/10 px-4 py-2.5 text-sm font-semibold text-cyan-200 shadow-sm shadow-cyan-950/10 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-300/50 hover:bg-cyan-500/20 hover:text-white hover:shadow-lg hover:shadow-cyan-950/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#151522] active:translate-y-0"
                 >
                     <UserPlusIcon
                         className="size-5 text-cyan-300 transition-transform duration-300 group-hover:scale-110"

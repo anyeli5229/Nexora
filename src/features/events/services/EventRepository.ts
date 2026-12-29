@@ -11,6 +11,7 @@ export interface IEventRepository {
     getById(id: string): Promise<SelectEvent | null>
     getFullById(id: string): Promise<FullEvent | null>
     update(data: InsertEvent, eventId: string): Promise<void>
+    findUpcomingByCommunityID(communityId:string) : Promise<SelectEvent[]>
 }
 
 class EventRepository implements IEventRepository {
@@ -91,6 +92,23 @@ class EventRepository implements IEventRepository {
 
         }
 
+    }
+
+    async findUpcomingByCommunityID(communityId: string): Promise<SelectEvent[]> {
+        const today = format(new Date(), "yyyy-MM-dd")
+
+        return await db.query.event.findMany({
+            where: {
+                communityId,
+                date: {
+                    gte: today
+                }
+            },
+            limit: 3,
+            orderBy: {
+                date: "asc"
+            }
+        })
     }
 }
 
