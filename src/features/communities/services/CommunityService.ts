@@ -8,12 +8,14 @@ import { checkPassword } from "@/src/shared/utils/auth";
 import { deleteUTFiles } from "@/src/lib/uploadthing-server";
 import { IMembershipRepository, membershipRepository } from "./MembershipRepository";
 import { eventRepository, IEventRepository } from "../../events/services/EventRepository";
+import { IProfileRepository, profileRepository } from "../../profile/services/ProfileRepository";
 
 class CommunityService {
     constructor(
         private communityRepository: ICommunityRepository,
         private membershipRepository: IMembershipRepository,
-        private eventRepository: IEventRepository
+        private eventRepository: IEventRepository,
+        private profileRepository: IProfileRepository
     ) { }
 
     async createCommunity(data: CommunityInput, userId: string) {
@@ -72,9 +74,11 @@ class CommunityService {
     async getCommunityDetails(communityId: string, user?: User) {
         const community = await this.getCommunity(communityId)
         const memberCount = await this.membershipRepository.getMemberCount(community.id)
+        const admin = await this.profileRepository.findById(community.createdBy)
+
         if (!user) {
             return {
-                data: community,
+                data: {...community, admin},
                 memberCount,
                 context: null,
                 permissions: null
@@ -84,7 +88,7 @@ class CommunityService {
         const isMember = await this.membershipRepository.isMember(community.id, user.id)
 
         return {
-            data: community,
+            data: {...community, admin},
             memberCount,
             context: {
                 isMember,
@@ -138,4 +142,4 @@ class CommunityService {
     }
 }
 
-export const communityService = new CommunityService(communityRepository, membershipRepository, eventRepository)
+export const communityService = new CommunityService(communityRepository, membershipRepository, eventRepository, profileRepository)

@@ -43,7 +43,7 @@ export type EventPermissions = {
 }
 
 export type SelectEventAttendee = typeof eventAttendees.$inferSelect
-export type SelectEventAttendeeWithUser =  SelectEventAttendee & {
+export type SelectEventAttendeeWithUser = SelectEventAttendee & {
     user: {
         id: User["id"],
         name: User["name"],

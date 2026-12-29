@@ -6,6 +6,7 @@ import { useFormContext } from "react-hook-form";
 import { CommunityInput } from "@/src/features/communities/schemas/communitySchema";
 import { FormError } from "./FormError";
 import { EventInput } from "@/src/features/events/schemas/eventSchema";
+import { ProfileInput } from "@/src/features/profile/schemas/profileSchema";
 
 
 type FormDropzoneProps = {
@@ -14,7 +15,7 @@ type FormDropzoneProps = {
 
 export default function FormDropzone({ color = "azul" }: FormDropzoneProps) {
 
-    const { formState: { errors }, setValue, clearErrors, getValues } = useFormContext<CommunityInput | EventInput>()
+    const { formState: { errors }, setValue, clearErrors, getValues } = useFormContext<CommunityInput | EventInput | ProfileInput>()
     const [uploadedImage, setUploadedImage] = useState<string | null>(null)
     const currentImage = getValues("image") ? getValues("image") : null
 

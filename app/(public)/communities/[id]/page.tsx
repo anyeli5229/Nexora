@@ -8,6 +8,7 @@ import Image from "next/image"
 import { generatePageTitle } from "@/src/shared/utils/metadata"
 import { Metadata } from "next"
 import UpcomingCommunityEvent from "@/src/features/communities/components/UpcomingCommunityEvent"
+import Link from "next/link"
 
 
 export async function generateMetadata(props: PageProps<"/dashboard/communities/[id]/edit">): Promise<Metadata> {
@@ -89,29 +90,70 @@ async function CommunityPageContent({ params }: { params: Promise<{ id: string }
                             </div>
                         </div>
 
-                        <div
-                            className="animate-fade-up mt-9 flex flex-wrap items-center justify-between gap-5 border-t border-white/[0.07] pt-6"
+                        <div className="animate-fade-up mt-9 border-t border-white/[0.07] pt-6"
                             style={{ animationDelay: "120ms" }}
                         >
-                            <div className="max-w-4xl">
-                                <p className="text-sm leading-7 text-gray-300 sm:text-base">
-                                    {community.data.description}
-                                </p>
-                            </div>
+                            <p className="max-w-4xl text-sm leading-7 text-gray-300 sm:text-base">
+                                {community.data.description}
+                            </p>
 
-                            <div className="flex shrink-0 items-center gap-3 rounded-2xl border border-white/10 bg-white/2 px-4 py-3 transition-colors hover:border-pink-400/25">
-                                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-pink-400/10">
-                                    <UsersIcon className="size-5 text-pink-400" />
+                            <div className="mt-6 flex flex-wrap items-center justify-between gap-5">
+
+                                <Link
+                                    href={`/users/${community.data.admin.id}`}
+                                    className="group flex min-w-0 items-center gap-3 rounded-xl transition-colors"
+                                >
+                                    <div className="relative size-12 shrink-0 overflow-hidden rounded-full border border-violet-400/30 bg-linear-to-br from-violet-500/30 to-cyan-500/20 transition-all group-hover:border-violet-400/70">
+                                        {community.data.admin.image ? (
+                                            <Image
+                                                src={community.data.admin.image}
+                                                alt={`Foto de ${community.data.admin.name}`}
+                                                fill
+                                                sizes="48px"
+                                                className="object-cover transition-transform duration-300 group-hover:scale-110"
+                                            />
+                                        ) : (
+                                            <div className="flex h-full w-full items-center justify-center">
+                                                <span className="text-lg font-bold text-violet-300">
+                                                    {community.data.admin.name.charAt(0).toUpperCase()}
+                                                </span>
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <div className="min-w-0">
+                                        <p className="text-[10px] font-bold tracking-wider text-violet-300">
+                                            CREADA POR
+                                        </p>
+
+                                        <p className="truncate text-sm font-semibold text-gray-100 transition-colors group-hover:text-violet-300">
+                                            {community.data.admin.name}
+                                        </p>
+
+                                        {community.data.admin.bio && (
+                                            <p className="line-clamp-1 text-xs text-gray-500">
+                                                {community.data.admin.bio}
+                                            </p>
+                                        )}
+                                    </div>
+                                </Link>
+
+                                <div className="flex shrink-0 items-center gap-3 rounded-2xl border border-white/10 bg-white/2 px-4 py-3 transition-colors hover:border-pink-400/25">
+                                    <div className="flex size-10 items-center justify-center rounded-xl bg-pink-400/10">
+                                        <UsersIcon className="size-5 text-pink-400" />
+                                    </div>
+
+                                    <div>
+                                        <p className="text-sm font-semibold text-gray-200">
+                                            Miembros
+                                        </p>
+
+                                        <p className="mt-1 text-xs text-gray-500">
+                                            {community.memberCount}
+                                        </p>
+                                    </div>
                                 </div>
 
-                                <div>
-                                    <p className="text-sm font-semibold text-gray-200">
-                                        Miembros
-                                    </p>
-                                    <p className="mt-1 text-xs text-gray-500 text-center">
-                                        {community.memberCount}
-                                    </p>
-                                </div>
                             </div>
                         </div>
 

@@ -336,10 +336,11 @@ async function EventsPageContent({ params }: { params: Promise<{ id: string }> }
                             </div>
 
                             <div className="p-5">
-
-                                <div className="flex items-center gap-4">
-
-                                    <div className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-white/5">
+                                <Link
+                                    href={`/users/${admin.id}`}
+                                    className="group flex items-center gap-4 rounded-xl"
+                                >
+                                    <div className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-white/5 transition-all duration-300 group-hover:border-emerald-400/50">
 
                                         {admin.image ? (
                                             <Image
@@ -347,7 +348,7 @@ async function EventsPageContent({ params }: { params: Promise<{ id: string }> }
                                                 alt={admin.name}
                                                 fill
                                                 sizes="56px"
-                                                className="object-cover"
+                                                className="object-cover transition-transform duration-300 group-hover:scale-110"
                                             />
                                         ) : (
                                             <span className="text-lg font-semibold text-emerald-300">
@@ -357,24 +358,23 @@ async function EventsPageContent({ params }: { params: Promise<{ id: string }> }
 
                                     </div>
 
-                                    <div className="min-w-0">
+                                    <div className="min-w-0 flex-1">
 
-                                        <p className="mb-3 text-xs text-gray-400">
+                                        <p className="mb-2 text-xs text-gray-400">
                                             Administrador del evento
                                         </p>
 
-                                        <p className="truncate font-semibold text-white">
+                                        <p className="truncate font-semibold text-white transition-colors group-hover:text-emerald-300">
                                             {admin.name}
                                         </p>
 
-                                        <p className="mt-1 text-xs text-gray-400">
+                                        <p className="mt-1 truncate text-xs text-gray-400">
                                             {admin.email}
                                         </p>
 
                                     </div>
 
-                                </div>
-
+                                </Link>
                             </div>
 
                         </section>
