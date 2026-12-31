@@ -337,7 +337,7 @@ async function EventsPageContent({ params }: { params: Promise<{ id: string }> }
 
                             <div className="p-5">
                                 <Link
-                                    href={`/users/${admin.id}`}
+                                    href={`/profiles/${admin.id}`}
                                     className="group flex items-center gap-4 rounded-xl"
                                 >
                                     <div className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-white/5 transition-all duration-300 group-hover:border-emerald-400/50">

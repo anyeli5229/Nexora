@@ -1,6 +1,5 @@
 "use client"
 
-import { SelectNotifications } from "@/src/features/notifications/types/notifications.types"
 import { useSession } from "@/src/lib/auth-client"
 import { BellIcon } from "@heroicons/react/24/outline"
 import Link from "next/link"

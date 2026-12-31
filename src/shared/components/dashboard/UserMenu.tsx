@@ -1,11 +1,14 @@
 import Link from 'next/link'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
-
 import { ChevronDownIcon, UserCircleIcon, UserIcon, ShieldCheckIcon, ArrowRightOnRectangleIcon } from '@heroicons/react/24/outline'
 import { signOut } from '@/src/lib/auth-client'
 import { redirect } from 'next/navigation'
 
-export default function UserMenu() {
+type UserMenuProps = {
+  userId : string
+}
+
+export default function UserMenu({userId} : UserMenuProps) {
   return (
     <Menu as="div" className="relative">
 
@@ -38,7 +41,7 @@ export default function UserMenu() {
 
         <MenuItem>
           <Link
-            href="/p"
+            href={`/profiles/${userId}`}
             className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-gray-400 transition data-focus:bg-white/5 data-focus:text-white"
           >
             <UserIcon className="size-5" />

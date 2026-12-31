@@ -100,7 +100,7 @@ async function CommunityPageContent({ params }: { params: Promise<{ id: string }
                             <div className="mt-6 flex flex-wrap items-center justify-between gap-5">
 
                                 <Link
-                                    href={`/users/${community.data.admin.id}`}
+                                    href={`/profiles/${community.data.admin.id}`}
                                     className="group flex min-w-0 items-center gap-3 rounded-xl transition-colors"
                                 >
                                     <div className="relative size-12 shrink-0 overflow-hidden rounded-full border border-violet-400/30 bg-linear-to-br from-violet-500/30 to-cyan-500/20 transition-all group-hover:border-violet-400/70">

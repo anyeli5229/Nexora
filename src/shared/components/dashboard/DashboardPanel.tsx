@@ -14,9 +14,10 @@ import Spinner from '../ui/Spinner'
 type DashboardPanelProps = {
   children: ReactNode
   notifications: ReactNode
+  userId: string
 }
 
-export default function DashboardPanel({ children, notifications }: DashboardPanelProps) {
+export default function DashboardPanel({ children, notifications, userId }: DashboardPanelProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
@@ -105,7 +106,7 @@ export default function DashboardPanel({ children, notifications }: DashboardPan
           <div className="flex shrink-0 items-center gap-2 sm:gap-5">
             {notifications}
             <div className="h-7 w-px bg-white/10" />
-            <UserMenu />
+            <UserMenu userId={userId}/>
           </div>
 
         </header>
