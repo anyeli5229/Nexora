@@ -1,4 +1,4 @@
-import { CalendarDaysIcon, ArrowRightIcon } from "@heroicons/react/24/outline"
+import { CalendarDaysIcon } from "@heroicons/react/24/outline"
 import { communityService } from "../services/CommunityService"
 import EventCard from "../../events/components/EventCard"
 

@@ -1,13 +1,14 @@
 import { db } from "@/src/db"
-import { InsertCommunity, SelectCommunity } from "../types/community.types"
-import { community } from "@/src/db/schemas"
-import { eq } from "drizzle-orm"
+import { CommunityWithMembersCount, InsertCommunity, SelectCommunity } from "../types/community.types"
+import { community, communityMembers } from "@/src/db/schemas"
+import { desc, eq, sql } from "drizzle-orm"
 import { CommunityInput } from "../schemas/communitySchema"
 
 export interface ICommunityRepository {
     create(data: InsertCommunity) : Promise<SelectCommunity>
     findByUser(userId: string, limit?: number) : Promise<SelectCommunity[]>
     findById(communityId: string) : Promise<SelectCommunity | undefined>
+    findFeatured() : Promise<CommunityWithMembersCount[]>
     update(data:CommunityInput, communityId:string) : Promise<void>
     delete(communityId:string) : Promise<void>
 }
@@ -26,6 +27,24 @@ class CommunityRepository implements ICommunityRepository{
 
     async findById(communityId: string): Promise<SelectCommunity | undefined> {
         const [result] = await db.select().from(community).where(eq(community.id, communityId)).limit(1)
+        return result
+    }
+
+    async findFeatured(): Promise<CommunityWithMembersCount[]> {
+        const membersCount = sql<number> `(
+            SELECT COUNT(*)
+            FROM ${communityMembers}
+            WHERE ${communityMembers.communityId} = ${community.id}
+        )`
+
+        const result = await db.select({
+            id: community.id,
+            name: community.name,
+            description: community.description,
+            image: community.image,
+            membersCount
+        }).from(community).orderBy(desc(membersCount)).limit(3)
+
         return result
     }
 

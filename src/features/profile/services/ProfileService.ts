@@ -7,7 +7,15 @@ import { headers } from "next/headers";
 class ProfileService {
     constructor(
         private profileRepository: IProfileRepository
-    ){}
+    ) { }
+
+    async getProfileDetails(profileId: string) {
+        return await this.profileRepository.findFullProfileById(profileId)
+    }
+
+    async getProfileMetadata(id: string) {
+        return this.profileRepository.findProfileMetadataById(id)
+    }
 
     async updateProfile(data: ProfileInput) {
         const { name, bio, image } = data
@@ -18,6 +26,7 @@ class ProfileService {
             headers: await headers()
         })
     }
+
 }
 
 export const profileService = new ProfileService(profileRepository)

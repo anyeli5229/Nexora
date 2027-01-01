@@ -5,7 +5,7 @@ import CommunityDropdownMenu from "./CommunityDropdownMenu";
 import { pluralize } from "@/src/shared/utils/string";
 
 type CommunityItemProps = {
-    community: CommunityWithPermission
+    community: CommunityWithPermission 
 }
 
 export default function CommunityItem({ community }: CommunityItemProps) {

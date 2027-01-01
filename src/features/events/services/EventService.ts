@@ -48,6 +48,10 @@ class EventService {
         return enriched
     }
 
+    async getUpcomingEvents() {
+        return await this.eventRepository.getUpcoming()
+    }
+
     async getEventById(eventId: string) {
         const event = await this.eventRepository.getById(eventId)
         if (!event) notFound()

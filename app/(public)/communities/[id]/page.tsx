@@ -3,20 +3,26 @@ import { getServerSession } from "@/src/lib/auth-server"
 import Spinner from "@/src/shared/components/ui/Spinner"
 import CommunityActionsPanel from "@/src/features/communities/components/CommunityActionsPanel"
 import { UsersIcon } from "@heroicons/react/24/outline"
-import { Suspense } from "react"
+import { cache, Suspense } from "react"
 import Image from "next/image"
 import { generatePageTitle } from "@/src/shared/utils/metadata"
 import { Metadata } from "next"
 import UpcomingCommunityEvent from "@/src/features/communities/components/UpcomingCommunityEvent"
 import Link from "next/link"
 
+const getCommunityDetailsCached = cache(async (id: string) => {
+    const session = await getServerSession()
+    const community = await communityService.getCommunityDetails(id, session?.user)
+    return community
+})
+
 
 export async function generateMetadata(props: PageProps<"/dashboard/communities/[id]/edit">): Promise<Metadata> {
     const { id } = await props.params
-    const result = await communityService.getCommunity(id)
+    const result = await getCommunityDetailsCached(id)
     return {
-        title: generatePageTitle(`Comunidad : ${result.name}`),
-        description: result.description
+        title: generatePageTitle(`Comunidad : ${result.data.id}`),
+        description: result.data.description
     }
 }
 
@@ -36,8 +42,7 @@ export default function CommunityPage(props: PageProps<"/communities/[id]">) {
 
 async function CommunityPageContent({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params
-    const session = await getServerSession()
-    const community = await communityService.getCommunityDetails(id, session?.user)
+    const community = await getCommunityDetailsCached(id)
 
     return (
         <>

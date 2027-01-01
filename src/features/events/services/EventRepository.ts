@@ -3,11 +3,13 @@ import { FullEvent, InsertEvent, InsertEventLocation, SelectEvent } from "../typ
 import { event, eventLocations } from "@/src/db/schemas"
 import { format } from "date-fns"
 import { eq } from "drizzle-orm"
+import { gte } from "zod"
 
 export interface IEventRepository {
     insert(data: InsertEvent): Promise<void>
     insertLocation(data: InsertEventLocation): Promise<void>
     getUpcomingByUser(userId: string): Promise<SelectEvent[]>
+    getUpcoming(): Promise<SelectEvent[]>
     getById(id: string): Promise<SelectEvent | null>
     getFullById(id: string): Promise<FullEvent | null>
     update(data: InsertEvent, eventId: string): Promise<void>
@@ -41,6 +43,31 @@ class EventRepository implements IEventRepository {
             orderBy: {
                 date: "asc"
             }
+        })
+    }
+
+    async getUpcoming(): Promise<SelectEvent[]> {
+        const now = new Date()
+        const nowDate = now.toISOString().slice(0, 10)
+        const nowTime = now.toTimeString().slice(0, 5)
+
+        return await db.query.event.findMany({
+            where: {
+                OR: [
+                    {date: {gt: nowDate}},
+                    {
+                        AND: [
+                            {date: {eq: nowDate}},
+                            {time: {gte: nowTime}}
+                        ]
+                    }
+                ]
+            },
+            orderBy: {
+                date: "asc",
+                time: "asc"
+            },
+            limit: 3
         })
     }
 

@@ -33,3 +33,7 @@ export type CommunityWithPermission = {
     context: CommunityContext,
     permissions: CommunityPermissions
 }
+
+export type CommunityWithMembersCount = Omit <SelectCommunity, 'createdAt' | 'createdBy'> & {
+    membersCount: number
+}

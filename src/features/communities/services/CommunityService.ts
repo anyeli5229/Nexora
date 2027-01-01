@@ -140,6 +140,10 @@ class CommunityService {
     async getEventsByCommunityId(communityId: string) {
         return await this.eventRepository.findUpcomingByCommunityID(communityId)
     }
+
+    async getFeaturedCommunities() {
+        return await this.communityRepository.findFeatured()
+    }
 }
 
 export const communityService = new CommunityService(communityRepository, membershipRepository, eventRepository, profileRepository)
