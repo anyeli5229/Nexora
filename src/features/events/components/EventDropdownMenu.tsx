@@ -4,20 +4,22 @@ import Link from "next/link";
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import { EllipsisVerticalIcon, EyeIcon, PencilSquareIcon, TrashIcon, UsersIcon } from "@heroicons/react/24/outline";
 import { SelectEvent } from "../types/events.types";
+import { useEventStore } from "../store/event.store";
 
 type EventPermissions = {
-    canViewAttendes: boolean;
-    canEdit: boolean;
-    canDelete: boolean;
+    canViewAttendes: boolean
+    canEdit: boolean
+    canDelete: boolean
 }
 
 type Props = {
-    event: SelectEvent;
-    permissions: EventPermissions;
+    event: SelectEvent
+    permissions: EventPermissions
 }
 
 export default function EventDropdownMenu({ event, permissions }: Props) {
 
+    const {setOpen, setEvent} = useEventStore()
     return (
         <Menu as="div" className="relative flex-none">
 
@@ -81,15 +83,18 @@ export default function EventDropdownMenu({ event, permissions }: Props) {
                     <>
                         <div className="my-1 border-t border-white/5" />
 
-                        <MenuItem disabled>
+                        <MenuItem>
                             <button
+                                onClick={() => {
+                                    setOpen(true) 
+                                    setEvent(event)
+                                }}
                                 type="button"
-                                disabled
-                                title="Acción pendiente de implementar"
-                                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-red-400/50 cursor-not-allowed"
-                            >
-                                <TrashIcon className="size-4" />
-                                Eliminar evento
+                                className="group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-red-400 transition-all duration-200 hover:bg-red-500/10 hover:text-red-300 focus-visible:bg-red-500/10 focus-visible:text-red-300 focus-visible:outline-none">
+                                <TrashIcon
+                                    className="size-4 shrink-0text-red-400/80transition-transform duration-200 group-hover:scale-110 group-hover:text-red-300"/>
+
+                                <span>Eliminar evento</span>
                             </button>
                         </MenuItem>
                     </>

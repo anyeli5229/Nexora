@@ -30,8 +30,6 @@ export default function EventItem({ event }: EventItemProps) {
         <li className="group overflow-hidden rounded-2xl border border-white/10 bg-[#151522]/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-pink-400/40 hover:bg-[#1A1A2A] hover:shadow-xl hover:shadow-pink-950/20">
 
             <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-5">
-
-                {/* Imagen */}
                 <Link
                     href={href}
                     className="relative h-44 w-full shrink-0 overflow-hidden rounded-xl bg-[#222234] sm:h-28 sm:w-28"
@@ -55,7 +53,6 @@ export default function EventItem({ event }: EventItemProps) {
                     </span>
                 </Link>
 
-                {/* Información */}
                 <div className="min-w-0 flex-1">
 
                     <div className="flex items-start justify-between gap-3">
@@ -80,7 +77,6 @@ export default function EventItem({ event }: EventItemProps) {
                         {data.details}
                     </p>
 
-                    {/* Datos del evento */}
                     <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
 
                         <div className="flex items-center gap-2 text-xs text-gray-500">

@@ -1,13 +1,15 @@
 "use server"
 
 import { getClientIp } from "@/src/shared/utils/ip"
-import { ForgotPasswordInput, forgotPasswordSchema, LoginInput, loginSchema, RegisterInput, registerSchema, SetPasswordInput, setPasswordSchema } from "../schemas/authSchema"
+import { ChangePasswordInput, ChangePasswordSchema, ForgotPasswordInput, forgotPasswordSchema, LoginInput, loginSchema, RegisterInput, registerSchema, SetPasswordInput, setPasswordSchema } from "../schemas/authSchema"
 import { authService } from "../services/AuthService"
 import { rateLimit } from "@/src/lib/limiter"
 import { getMinutesDiffFromNow } from "@/src/shared/utils/date"
+import { requireAuth } from "@/src/lib/auth-server"
+import { safeParse } from "zod"
 
 export async function registerAction(input: RegisterInput) {
-    
+
     const ip = await getClientIp()
     const { success, reset } = await rateLimit.limit(ip)
     if (!success) {
@@ -82,4 +84,18 @@ export async function setPasswordAction(input: SetPasswordInput, token: string) 
     }
 
     return await authService.confirmPasswordReset(data.data, token)
+}
+
+export async function ChangePasswordAction(input: ChangePasswordInput) {
+    const { session } = await requireAuth()
+    const data = ChangePasswordSchema.safeParse(input) 
+
+    if (!session || !data.success) {
+        return {
+            error: "Hubo un error",
+            success: ""
+        }
+    }
+
+    return await authService.changePassword(data.data)
 }

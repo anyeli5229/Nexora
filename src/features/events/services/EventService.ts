@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import { eventAttendeesRepository, IEventAttendeesRepository } from "./EventAttendeesRepository";
 import { Event } from "maplibre-gl";
 import { EventAttendeePolicy } from "../policies/EventAttendeePolicy";
+import { deleteUTFiles } from "@/src/lib/uploadthing-server";
 
 class EventService {
     constructor(
@@ -129,6 +130,25 @@ class EventService {
         return {
             event,
             attendees
+        }
+    }
+
+    async findEventByCategoryId(categoryId: string) {
+        return await this.eventRepository.findByCategory(categoryId)
+    }
+
+    async deleteEvent(eventId:string, user: User) {
+        const event = await this.getEventById(eventId)
+        if(!EventPolicy.canDelete(user, event)) {
+            throw new Error("No tienes permisos para eliminar este evento")
+        }
+
+        await this.eventRepository.delete(event.id)
+        await deleteUTFiles(event.image)
+
+        return {
+            error: "",
+            success: "Has eliminado correctamente el evento!"
         }
     }
 }

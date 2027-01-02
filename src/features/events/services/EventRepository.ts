@@ -3,7 +3,6 @@ import { FullEvent, InsertEvent, InsertEventLocation, SelectEvent } from "../typ
 import { event, eventLocations } from "@/src/db/schemas"
 import { format } from "date-fns"
 import { eq } from "drizzle-orm"
-import { gte } from "zod"
 
 export interface IEventRepository {
     insert(data: InsertEvent): Promise<void>
@@ -14,6 +13,8 @@ export interface IEventRepository {
     getFullById(id: string): Promise<FullEvent | null>
     update(data: InsertEvent, eventId: string): Promise<void>
     findUpcomingByCommunityID(communityId:string) : Promise<SelectEvent[]>
+    findByCategory(categoryId:string) : Promise<SelectEvent[]>
+    delete(eventId:string) : Promise<void>
 }
 
 class EventRepository implements IEventRepository {
@@ -136,6 +137,28 @@ class EventRepository implements IEventRepository {
                 date: "asc"
             }
         })
+    }
+
+    async findByCategory(categoryId: string): Promise<SelectEvent[]> {
+        const today = format(new Date(), "yyyy-MM-dd")
+        const result = await db.query.event.findMany({
+            where: {
+                categoryId,
+                date: {
+                    gte: today
+                }
+            },
+            orderBy: {
+                date: "asc"
+            },
+            limit: 10
+        })
+
+        return result
+    }
+
+    async delete(eventId: string): Promise<void> {
+        await db.delete(event).where(eq(event.id, eventId))
     }
 }
 

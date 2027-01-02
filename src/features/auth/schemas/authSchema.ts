@@ -6,6 +6,7 @@ export const BaseAuthSchema = z.object({
     password: z.string().trim().min(8, {error: "La contraseña debe de contener mínimo 8 caracteres"}),
     passwordConfirmation: z.string().trim().min(1, "Debes de confirmar tu contraseña"),
     newPassword: z.string().trim().min(8, {error: "La contraseña debe de contener mínimo 8 caracteres"}),
+    currentPassword: z.string().trim().min(1, {error: "La contraseña es obligatoria"}),
 })
 
 export const registerSchema = BaseAuthSchema.pick({
@@ -40,8 +41,20 @@ export const CheckPasswordSchema = z.object({
     password: z.string().min(1, "Debes confirmar que eres tú")
 })
 
+export const ChangePasswordSchema = BaseAuthSchema.pick({
+    currentPassword: true,
+    newPassword: true,
+    passwordConfirmation: true
+}).extend({
+    revokeOtherSessions: z.boolean()
+}).refine(data => data.newPassword === data.passwordConfirmation, {
+    error: "Las contraseñas no coinciden",
+    path: ["passwordConfirmation"]
+})
+
 export type RegisterInput = z.infer<typeof registerSchema>
 export type LoginInput = z.infer<typeof loginSchema>
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>
 export type SetPasswordInput = z.infer<typeof setPasswordSchema>
 export type CheckPasswordInput = z.infer<typeof CheckPasswordSchema>
+export type ChangePasswordInput = z.infer<typeof ChangePasswordSchema>

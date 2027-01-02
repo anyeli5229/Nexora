@@ -6,5 +6,5 @@ export default function RootLayout({ children } : Readonly< {children : React.Re
       <Header/>
       {children}
     </>
-  );
+  )
 }

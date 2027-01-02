@@ -39,3 +39,13 @@ export async function editEventAction(input: EventOutput, eventId: string) {
 
     await eventService.updateEvent(eventId, data.data, session.user)
 }
+
+export async function deleteEventAction(eventId: string) {
+    const { session } = await requireAuth()
+    if (!session) return {
+        error: "Hubo un error",
+        success: ""
+    }
+
+    return await eventService.deleteEvent(eventId, session.user)
+}

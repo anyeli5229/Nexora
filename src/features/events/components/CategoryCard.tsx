@@ -16,7 +16,7 @@ export default function CategoryCard({ category }: CategoryCardProps) {
         <li className="group relative aspect-square overflow-hidden rounded-3xl border border-white/10 bg-[#151522] transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/30 hover:shadow-xl hover:shadow-violet-950/20">
 
             <Link
-                href={`/events?category=${category.slug}`}
+                href={`/categories/${category.id}`}
                 className="relative block size-full"
             >
 

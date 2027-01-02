@@ -1,11 +1,11 @@
 import { auth } from "@/src/lib/auth"
-import { ForgotPasswordInput, LoginInput, RegisterInput, SetPasswordInput } from "../schemas/authSchema"
+import { ChangePasswordInput, ForgotPasswordInput, LoginInput, RegisterInput, SetPasswordInput } from "../schemas/authSchema"
 import { authRepository, IAuthRepository } from "./AuthRepository"
 import { headers } from "next/headers"
 import { APIError } from "better-auth"
+import { checkPassword } from "@/src/shared/utils/auth"
 
 class AuthService {
-
     constructor(
         private authRepository: IAuthRepository
     ) { }
@@ -118,7 +118,7 @@ class AuthService {
                 }
             })
 
-            return { 
+            return {
                 error: "",
                 success: "Contraseña reestablecida correctamente!"
             }
@@ -135,6 +135,31 @@ class AuthService {
         return {
             error: "",
             success: ""
+        }
+    }
+
+    async changePassword(input: ChangePasswordInput) {
+        const { newPassword, currentPassword, revokeOtherSessions } = input
+
+        const isValid = await checkPassword(currentPassword)
+        if (!isValid) {
+            return {
+                error: "La contraseña que ingresaste no es correcta",
+                success: ""
+            }
+        }
+
+        await auth.api.changePassword({
+            body: {
+                currentPassword,
+                newPassword
+            },
+            headers: await headers()
+        })
+
+        return {
+            error: "",
+            success: "La contraseña se actualizó correctamente!"
         }
     }
 }

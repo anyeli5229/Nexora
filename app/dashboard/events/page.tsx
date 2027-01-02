@@ -8,6 +8,7 @@ import Link from "next/link"
 import { redirect } from "next/navigation"
 import { Suspense } from "react"
 import EventItem from "@/src/features/events/components/EventItem"
+import DeleteEventDialog from "@/src/features/events/components/DeleteEventDialog"
 
 const title = "Administra tus eventos"
 
@@ -90,6 +91,8 @@ async function EventsPageContent() {
                 </div>
 
             )}
+
+            <DeleteEventDialog/>
 
         </div>
     )
